@@ -359,6 +359,8 @@ label i, .consent i { color: var(--new); font-style: normal; }
 .sess .st b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
 .sess .st span { font-size: 13.5px; color: var(--ink-2); }
 .sess.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sess.full { opacity: .55; cursor: not-allowed; background: rgba(0,0,0,.03); }
+.sess.full .wk { color: #C0392B; font-weight: 700; }
 .sess.on .box { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sess input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 3px; }
 .all-row { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; cursor: pointer; }
@@ -1053,9 +1055,69 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
         <div class="info"><span>모집 인원</span><b data-c="wkSeats">준비 중</b><small>수강 확정은 개별 문자 안내</small></div>
       </div>
       <div class="cta-row mt-xl">
-        <a class="btn btn-primary" href="http://pf.kakao.com/_nxhxnrX" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>
-        <a class="btn btn-line" href="#curriculum">정규 커리큘럼 보기</a>
+        <button type="button" class="btn btn-primary" id="wkGoApply">주중 과정 신청하기 →</button>
+        <a class="btn btn-line" href="http://pf.kakao.com/_nxhxnrX" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>
       </div>
+
+      <section id="wkApplySec" class="mt-xl" aria-labelledby="wkApplyH">
+        <h3 class="sub-h" id="wkApplyH">주중 과정 신청</h3>
+        <p class="muted-sm" style="margin:6px 0 18px">홈페이지 신청서 외에 문자·카카오톡으로도 신청하실 수 있습니다. 날짜별 선착순 <span id="wkSeatN">10</span>명이 차면 그 날짜는 자동으로 마감됩니다.</p>
+        <div class="closed-box" id="wkClosed" hidden>
+          <h3 id="wkClosedTitle">주중 과정 신청이 마감되었습니다</h3>
+          <p class="cb-msg" id="wkClosedMsg">관심 가져 주셔서 감사합니다.</p>
+          <p class="muted-sm">다음 일정은 카카오톡 채널 ‘주식회사 케이재무설계연구소’에서 가장 먼저 안내해 드립니다.</p>
+        </div>
+        <div class="apply-grid" id="wkGrid2">
+          <form id="wkForm" class="apply-form" novalidate>
+            <div class="fs-block">
+              <h3 class="fs-title">신청자 정보</h3>
+              <div class="field-grid">
+                <div class="field"><label for="w-name">이름 <i>*</i></label><input id="w-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required><p class="err">이름을 입력해 주세요.</p></div>
+                <div class="field"><label for="w-org">소속 기관·회사명 <i>*</i></label><input id="w-org" name="org" type="text" autocomplete="organization" placeholder="예) ○○생명 ○○지점" required><p class="err">소속을 입력해 주세요.</p></div>
+                <div class="field"><label for="w-email">이메일 <i>*</i></label><input id="w-email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required><p class="err">이메일 형식을 확인해 주세요.</p></div>
+                <div class="field"><label for="w-phone">연락처 <i>*</i></label><input id="w-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required><p class="err">휴대폰 번호를 확인해 주세요.</p></div>
+              </div>
+            </div>
+            <div class="fs-block">
+              <h3 class="fs-title">희망 날짜 선택 <small id="wkMonthLabel"></small></h3>
+              <p class="fs-desc">여러 날을 함께 신청하면 수강료가 할인됩니다.</p>
+              <div class="sessions" id="wkSessions"></div>
+              <p class="err" id="wkSessErr">희망 날짜를 1개 이상 선택해 주세요.</p>
+            </div>
+            <div class="fs-block">
+              <h3 class="fs-title">개인정보 수집·이용 동의</h3>
+              <div class="consent" style="margin-top:14px">
+                <p>수집 항목: 이름, 소속, 이메일, 연락처 · 이용 목적: 강의 신청 접수 및 수강 안내 · 보유 기간: 강의 종료 후 1년</p>
+                <label><input type="checkbox" id="w-agree"> 위 내용에 동의합니다 <i>*</i></label>
+                <p class="err" id="wkAgreeErr">개인정보 수집·이용에 동의해 주세요.</p>
+              </div>
+              <button type="submit" class="btn btn-primary submit">주중 과정 신청하기</button>
+            </div>
+          </form>
+          <aside class="apply-side">
+            <div class="sum-card">
+              <div class="sum-title">신청 요약</div>
+              <div class="sum-row"><span>선택 날짜</span><b id="wkSumCount">0일</b></div>
+              <div class="sum-list" id="wkSumList"><span class="muted-sm">선택한 날짜가 없습니다</span></div>
+              <div class="sum-total"><span>수강료</span><b id="wkSumFee">0원</b></div>
+              <p class="fee-note" id="wkFeeLine"></p>
+            </div>
+            <ul class="side-info">
+              <li><b>신청 마감</b><span id="wkPeriod"></span></li>
+              <li><b>시간</b><span id="wkTime"></span></li>
+              <li><b>혜택</b>주차비 1만원 지급</li>
+              <li><b>인원</b>날짜별 선착순 <span id="wkSeatN2">10</span>명</li>
+            </ul>
+          </aside>
+        </div>
+        <div class="done" id="wkDone" hidden>
+          <div class="done-ic">✓</div>
+          <h3>주중 과정 신청이 완료되었습니다</h3>
+          <p class="done-msg">수강이 확정되면 <b>개별 문자</b>로 안내드립니다.</p>
+          <div class="done-box" id="wkDoneText"></div>
+          <p class="muted-sm">문의는 카카오톡 채널 ‘주식회사 케이재무설계연구소’로 남겨 주세요.</p>
+        </div>
+      </section>
     </div>
   </div></section>
 </div>
@@ -1337,8 +1399,8 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
       <div class="cb-next"><span>다음 신청 기간</span><b id="nextOpen"></b></div>
       <p class="muted-sm">신청 일정과 강의 소식은 카카오톡 채널 ‘주식회사 케이재무설계연구소’에서 가장 먼저 안내해 드립니다.</p>
       <div class="done-actions">
-        <a class="btn btn-primary" href="#monthly"><span><span data-c="monthNum">12</span>월 커리큘럼 보기</span></a>
-        <a class="btn btn-line" href="http://pf.kakao.com/_nxhxnrX" target="_blank" rel="noopener">카카오톡 채널 추가</a>
+        <a class="btn btn-primary" href="#weekday">주중 과정 신청하기 →</a>
+        <a class="btn btn-line" href="#monthly"><span><span data-c="monthNum">12</span>월 커리큘럼 보기</span></a>
       </div>
     </div>
     <div class="apply-grid">
@@ -1834,7 +1896,7 @@ var APPLY_STATE = SITE.apply.state;
       신청차시: sel.map(function (s) { return s.week + " " + s.date; }).join(", "), 일수: sel.length, 수강료: fee
     }).then(function () {
       document.getElementById("doneText").textContent = form.name.value.trim() + "님, " + sel.map(function (s) { return s.week; }).join(" · ") + " (" + sel.length + "일, " + won(fee) + ")을 신청하셨습니다.";
-      document.querySelector(".apply-grid").hidden = true;
+      document.querySelector('[data-view="apply"] .apply-grid').hidden = true;
       document.getElementById("applyDone").hidden = false;
       window.scrollTo(0, 0);
     }).catch(function () {
@@ -1842,6 +1904,133 @@ var APPLY_STATE = SITE.apply.state;
     }).then(function () { btn.disabled = false; btn.textContent = "신청하기"; });
   });
   update();
+})();
+</script>
+<script>
+/* 주중 과정 신청 : 마감일 + 날짜별 정원 자동 마감 (구글 시트 인원 확인) */
+(function () {
+  var W = SITE.weekday || {}, P = W.apply;
+  var form = document.getElementById("wkForm");
+  if (!P || !form) return;
+  function $(id) { return document.getElementById(id); }
+  function won(n) { return n.toLocaleString("ko-KR") + "원"; }
+  var FEES = P.fees, CAP = +P.seatsPerDay || 10, DAYS = P.days;
+  var count = {}; DAYS.forEach(function (d) { count[d.key] = 0; });
+  $("wkSeatN").textContent = CAP; $("wkSeatN2").textContent = CAP;
+  $("wkMonthLabel").textContent = P.month || "";
+  $("wkTime").textContent = P.time || "";
+  $("wkFeeLine").textContent = Object.keys(FEES).sort().map(function (k) { return k + "일 " + (FEES[k] / 10000) + "만원"; }).join(" · ");
+  var cd = (P.closeDate || "").split("-").map(Number);
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  if (cd.length === 3) { var t = new Date(Date.UTC(cd[0], cd[1] - 1, cd[2])); $("wkPeriod").textContent = (cd[1]) + "월 " + cd[2] + "일(" + WD[t.getUTCDay()] + ")까지"; }
+  var go = $("wkGoApply");
+  if (go) go.addEventListener("click", function () { $("wkApplySec").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+  var box = $("wkSessions");
+  DAYS.forEach(function (d, i) {
+    var l = document.createElement("label");
+    l.className = "sess";
+    l.innerHTML = '<input type="checkbox" value="' + i + '"><span class="box">✓</span><span class="st"><b></b><span></span></span><span class="wk"></span>';
+    l.querySelector(".st b").textContent = d.course;
+    l.querySelector(".st span").textContent = d.label + " · " + (P.time || "");
+    l.querySelector(".wk").textContent = d.label;
+    box.appendChild(l);
+  });
+  var checks = box.querySelectorAll("input");
+
+  function closeAll(title, msg) {
+    $("wkGrid2").hidden = true; $("wkClosed").hidden = false;
+    $("wkClosedTitle").textContent = title; $("wkClosedMsg").textContent = msg;
+    if (go) { go.disabled = true; go.textContent = "주중 과정 신청 마감"; }
+  }
+  function applyCounts() {
+    var full = 0;
+    checks.forEach(function (c) {
+      var d = DAYS[+c.value], isFull = (count[d.key] || 0) >= CAP;
+      c.disabled = isFull; if (isFull) { c.checked = false; full++; }
+      c.parentNode.classList.toggle("full", isFull);
+      var left = Math.max(0, CAP - (count[d.key] || 0));
+      c.parentNode.querySelector(".wk").textContent = isFull ? "마감" : d.label + " · 잔여 " + left + "석";
+    });
+    if (full === checks.length) closeAll("주중 과정 신청이 마감되었습니다", "날짜별 선착순 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다.");
+    update();
+  }
+  function update() {
+    var sel = [];
+    checks.forEach(function (c) { c.parentNode.classList.toggle("on", c.checked); if (c.checked) sel.push(DAYS[+c.value]); });
+    $("wkSumCount").textContent = sel.length + "일";
+    $("wkSumFee").textContent = won(FEES[sel.length] || 0);
+    var list = $("wkSumList"); list.innerHTML = "";
+    if (!sel.length) list.innerHTML = '<span class="muted-sm">선택한 날짜가 없습니다</span>';
+    sel.forEach(function (d) { var x = document.createElement("div"); x.textContent = d.label + " " + d.course.split(" · ")[0]; list.appendChild(x); });
+    if (sel.length) $("wkSessErr").classList.remove("show");
+    return sel;
+  }
+  checks.forEach(function (c) { c.addEventListener("change", update); });
+
+  /* 1) 마감일·스위치 확인 */
+  var k = new Date(Date.now() + 9 * 3600 * 1000);
+  var today = k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
+  var last = cd.length === 3 ? cd[0] * 10000 + cd[1] * 100 + cd[2] : 99999999;
+  if (P.state === "closed") { closeAll("주중 과정 신청이 마감되었습니다", "선착순 모집 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다."); return; }
+  if (P.state !== "open" && today > last) { closeAll("주중 과정 신청 기간이 끝났습니다", "관심 가져 주셔서 감사합니다."); return; }
+
+  /* 2) 구글 시트에서 날짜별 신청 인원 확인 */
+  var URL_ = (SITE.forms && SITE.forms.googleScriptUrl || "").trim();
+  function loadCounts() {
+    if (!URL_) return Promise.resolve();
+    return fetch(URL_ + "?count=" + encodeURIComponent("주중강의") + "&keys=" + encodeURIComponent(DAYS.map(function (d) { return d.key; }).join(",")))
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.counts) { Object.keys(j.counts).forEach(function (key) { count[key] = +j.counts[key] || 0; }); } applyCounts(); })
+      .catch(function () { /* 인원 확인이 안 되면 신청은 그대로 받습니다 */ });
+  }
+  loadCounts();
+  update();
+
+  var phone = $("w-phone");
+  phone.addEventListener("input", function () {
+    var d = phone.value.replace(/\D/g, "").slice(0, 11);
+    phone.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{4})/, "$1-$2-$3") : d.length > 3 ? d.slice(0, 3) + "-" + d.slice(3) : d;
+  });
+  form.querySelectorAll(".field input").forEach(function (i) { i.addEventListener("input", function () { i.parentNode.classList.remove("bad"); }); });
+  $("w-agree").addEventListener("change", function () { $("wkAgreeErr").classList.remove("show"); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    function bad(id, cond) { var el = $(id); el.parentNode.classList.toggle("bad", cond); if (cond) { ok = false; first = first || el; } }
+    bad("w-name", !form.name.value.trim());
+    bad("w-org", !form.org.value.trim());
+    bad("w-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()));
+    bad("w-phone", !/^01\d-?\d{3,4}-?\d{4}$/.test(form.phone.value.trim()));
+    var sel = update();
+    $("wkSessErr").classList.toggle("show", !sel.length); if (!sel.length) { ok = false; first = first || checks[0]; }
+    var ag = $("w-agree");
+    $("wkAgreeErr").classList.toggle("show", !ag.checked); if (!ag.checked) { ok = false; first = first || ag; }
+    if (!ok) { first.focus(); return; }
+    var btn = form.querySelector(".submit");
+    btn.disabled = true; btn.textContent = "보내는 중…";
+    /* 보내기 직전에 인원을 한 번 더 확인 */
+    loadCounts().then(function () {
+      var nowSel = sel.filter(function (d) { return (count[d.key] || 0) < CAP; });
+      if (nowSel.length !== sel.length) {
+        alertBox(form, "방금 마감된 날짜가 있습니다. 날짜를 다시 선택해 주세요.");
+        btn.disabled = false; btn.textContent = "주중 과정 신청하기";
+        return;
+      }
+      var fee = FEES[sel.length] || 0;
+      return sendForm("주중강의", {
+        과정: P.month, 이름: form.name.value.trim(), 소속: form.org.value.trim(), 이메일: form.email.value.trim(), 연락처: form.phone.value.trim(),
+        신청차시: sel.map(function (d) { return d.label; }).join(", "), 일수: sel.length, 수강료: fee, 신청경로: "홈페이지"
+      }).then(function () {
+        $("wkDoneText").textContent = form.name.value.trim() + "님, " + sel.map(function (d) { return d.label; }).join(" · ") + " (" + sel.length + "일, " + won(fee) + ")을 신청하셨습니다.";
+        $("wkGrid2").hidden = true; $("wkDone").hidden = false;
+        $("wkApplySec").scrollIntoView({ behavior: "smooth", block: "start" });
+      }).catch(function () {
+        alertBox(form, "신청서를 보내지 못했습니다. 잠시 후 다시 시도하시거나 문자·카카오톡으로 신청해 주세요.");
+      }).then(function () { btn.disabled = false; btn.textContent = "주중 과정 신청하기"; });
+    });
+  });
 })();
 </script>
 <script>
@@ -1860,7 +2049,7 @@ var APPLY_STATE = SITE.apply.state;
     ? "선착순 모집 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다."
     : (d < APPLY_OPEN_DAY ? "다음 강의 신청은 아래 기간에 시작됩니다." : "이번 달 신청 기간이 끝났습니다. 관심 가져 주셔서 감사합니다.");
   if (!open) {
-    document.querySelector(".apply-grid").hidden = true;
+    document.querySelector('[data-view="apply"] .apply-grid').hidden = true;
     document.getElementById("applyClosed").hidden = false;
     var h2 = document.querySelector('[data-view="apply"] .page-hero h2');
     var ph = document.querySelector('[data-view="apply"] .page-hero .wrap > p:not(.ph-eyebrow)');
