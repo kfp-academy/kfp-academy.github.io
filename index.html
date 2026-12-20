@@ -359,6 +359,8 @@ label i, .consent i { color: var(--new); font-style: normal; }
 .sess .st b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
 .sess .st span { font-size: 13.5px; color: var(--ink-2); }
 .sess.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#wkApplySec { scroll-margin-top: 90px; }
+@media (max-width: 760px) { #wkApplySec { scroll-margin-top: 120px; } }
 .sess.full { opacity: .55; cursor: not-allowed; background: rgba(0,0,0,.03); }
 .sess.full .wk { color: #C0392B; font-weight: 700; }
 .sess.on .box { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1768,14 +1770,15 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 </script>
 <script>
 (function () {
-  var names = ["home", "about", "courses", "weekday", "membership", "consult", "online", "practice", "community", "apply", "curriculum", "monthly", "press"];
-  var MENU_OF = { weekday: "courses", curriculum: "courses", monthly: "courses", online: "membership" };
+  var names = ["home", "about", "courses", "weekday", "weekday-apply", "membership", "consult", "online", "practice", "community", "apply", "curriculum", "monthly", "press"];
+  var MENU_OF = { weekday: "courses", "weekday-apply": "courses", curriculum: "courses", monthly: "courses", online: "membership" };
   var cur = "", prev = "home";
   function norm(h) { if (h === "tracks") h = "courses"; return names.indexOf(h) < 0 ? "home" : h; }
   function render(h) {
     h = norm(h);
-    var tab = null;
-    if (h === "weekday") { h = "courses"; tab = "weekday"; } else if (h === "courses") { tab = "sat"; }
+    var tab = null, toForm = false;
+    if (h === "weekday-apply") { h = "courses"; tab = "weekday"; toForm = true; }
+    else if (h === "weekday") { h = "courses"; tab = "weekday"; } else if (h === "courses") { tab = "sat"; }
     if (h !== cur) { if (cur) prev = cur; }
     document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.getAttribute("data-view") !== h; });
     var mh = MENU_OF[h] || h;
@@ -1783,6 +1786,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     if (tab && window.setCourseTab) window.setCourseTab(tab);
     if (h !== cur) { window.scrollTo(0, 0); window.dispatchEvent(new Event("viewchange")); }
     cur = h;
+    if (toForm) setTimeout(function () { var f = document.getElementById("wkApplySec"); if (f) f.scrollIntoView({ block: "start" }); }, 60);
   }
   function go(h) {
     render(h);
@@ -2174,7 +2178,7 @@ document.querySelectorAll(".chip").forEach(function (c) {
     });
   });
   var h = (location.hash || "").slice(1);
-  window.setCourseTab(h === "weekday" ? "weekday" : "sat");
+  window.setCourseTab(h === "weekday" || h === "weekday-apply" ? "weekday" : "sat");
 })();
 </script>
 <script>
