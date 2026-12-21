@@ -137,7 +137,7 @@ var SITE = {
   ],
   /* 대표영상 : 첫 화면 '▶ 대표영상' 버튼이 여는 영상 (연구소 설립 이유 영상을 찍으면 여기만 바꿉니다)
      유튜브 주소 https://youtu.be/XXXXXXXXXXX 에서 youtu.be/ 뒤의 11자리를 넣으세요. */
-  introVideo: "lgpPKUjboA4",
+  introVideo: "hHpSxK4ErSU",
   youtubeChannel: "https://www.youtube.com/channel/UC7jvnDUTD1BbYj8hFpP-Ysg",
 
   /* ------------------------------------------------------------------
