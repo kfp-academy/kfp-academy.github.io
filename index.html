@@ -623,6 +623,21 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 @media (max-width: 380px) { .mmenu { gap: 6px; padding: 0 12px; font-size: 12.5px; } }
 @media (max-width: 560px) { #shelfMain a[href="#curriculum"] { display: none; } }
 
+
+/* 12/26 세무사 동행상담 */
+.tx-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.tx-fields .tf { background: var(--card); border-radius: 16px; padding: 20px 20px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--gold); display: flex; flex-direction: column; gap: 6px; }
+.tx-fields .tf i { font-style: normal; font-size: 13px; font-weight: 700; color: #D35400; }
+.tx-fields .tf b { font-size: 16.5px; line-height: 1.45; word-break: keep-all; }
+.tx-pro { display: flex; gap: 18px; align-items: center; background: var(--navy); color: #fff; border-radius: 18px; padding: 22px 26px; }
+.tx-pro b { color: var(--gold); font-size: 19px; }
+.tx-pro p { margin: 4px 0 0; color: #DDE3EE; font-size: 14.5px; line-height: 1.6; }
+.chk-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk-grid label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 12px; font-size: 15px; cursor: pointer; background: var(--card); }
+.chk-grid input { width: 18px; height: 18px; accent-color: var(--accent); }
+.chk-grid label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field.bad .chk-grid label { border-color: var(--new); }
+.tx-note { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin: 14px 0 0; }
 /* 12/09 메뉴 6개 · 멤버십 · 동행상담 · 주중 과정 */
 .ctabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--card); border-radius: 980px; box-shadow: var(--shadow); margin-bottom: 28px; max-width: 100%; }
 .ctab { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-2); background: transparent; border: 0; border-radius: 980px; padding: 10px 22px; cursor: pointer; min-height: 44px; transition: background .2s, color .2s; }
@@ -1314,6 +1329,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
       <button type="button" class="btn btn-primary" id="csGoForm">동행상담 신청하기</button>
       <a class="btn btn-line" href="http://pf.kakao.com/_nxhxnrX" target="_blank" rel="noopener">카카오톡 채널로 문의</a>
     </div>
+    <div class="cs-who mt-xl"><b>세무 전문 상담이 필요하다면</b><p>법인전환, 주식이전, 상속·증여, 부동산 양도는 정성교 대표세무사가 동행합니다. <a class="text-link" href="#tax">세무사 동행상담 신청 →</a></p></div>
 
     <section class="ms-form-sec" id="csFormSec" hidden>
       <h3 class="sub-h mt-xl">동행상담 신청서</h3>
@@ -1371,6 +1387,77 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
   </div></section>
 </div>
 
+<!-- 세무사 동행상담 -->
+<div class="view" data-view="tax" hidden>
+  <section class="page-hero"><div class="wrap">
+    <p class="ph-eyebrow">세무사 동행상담</p><h2>세무 전문가와 함께, 고객 앞에 섭니다.</h2>
+    <p>협력세무사 정성교 대표세무사가 울산에 머무는 기간, 회원 설계사의 고객 상담에 직접 동행합니다.</p>
+  </div></section>
+  <section class="page-body"><div class="wrap">
+    <div class="tx-pro"><div><b>정성교 대표세무사</b><p>세무법인리더스 대표 · 서울대학교 경제학과 · 고려대학교 법무대학원 조세법학과</p></div></div>
+    <h3 class="sub-h mt-xl">동행 상담 분야</h3>
+    <div class="tx-fields"><div class="tf"><i>01</i><b>개인사업자 법인전환 및 영업권 평가</b></div><div class="tf"><i>02</i><b>비상장 주식 이전 및 평가</b></div><div class="tf"><i>03</i><b>자기주식 취득 및 이익소각</b></div><div class="tf"><i>04</i><b>상속·증여를 활용한 자산이전</b></div><div class="tf"><i>05</i><b>부동산 양도 및 증여</b></div></div>
+    <h3 class="sub-h mt-xl">진행 순서</h3>
+    <ol class="steps four">
+      <li><b>신청서 작성</b><span>아래 신청서에 상담 분야와 고객 상황을 남겨 주세요.</span></li>
+      <li><b>연구소 확인 연락</b><span>연구소가 내용을 확인하고 개별로 연락드립니다.</span></li>
+      <li><b>일정 확정</b><span>세무사님 울산 일정에 맞춰 상담 날짜와 장소를 정합니다.</span></li>
+      <li><b>동행 상담</b><span>세무사님과 함께 고객 상담을 진행합니다.</span></li>
+    </ol>
+    <div class="cs-who mt-xl"><b>일정 안내</b><p>세무사님 울산 상주 일정은 확정되는 대로 카페 공지로 안내합니다. 미리 신청해 두시면 일정 확정 후 우선 연락드립니다.</p></div>
+
+    <section class="ms-form-sec" id="txFormSec">
+      <h3 class="sub-h mt-xl">세무사 동행상담 신청서</h3>
+      <form id="txForm" class="apply-form ms-form" novalidate>
+        <div class="fs-block">
+          <h3 class="fs-title">신청 설계사</h3>
+          <div class="field-grid">
+            <div class="field"><label for="t-name">이름 <i>*</i></label><input id="t-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required><p class="err">이름을 입력해 주세요.</p></div>
+            <div class="field"><label for="t-phone">연락처 <i>*</i></label><input id="t-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required><p class="err">휴대폰 번호를 확인해 주세요.</p></div>
+            <div class="field"><label for="t-org">소속 <i>*</i></label><input id="t-org" name="org" type="text" autocomplete="organization" placeholder="예) ○○생명 ○○지점" required><p class="err">소속을 입력해 주세요.</p></div>
+            <div class="field"><label for="t-nick">카페 닉네임</label><input id="t-nick" name="nick" type="text" placeholder="선택"></div>
+          </div>
+        </div>
+        <div class="fs-block">
+          <h3 class="fs-title">상담 내용</h3>
+          <p class="fs-desc">고객 이름과 연락처는 적지 마세요. 동행이 확정되면 고객 동의를 받아 따로 전달해 주시면 됩니다.</p>
+          <div class="field-grid">
+            <div class="field"><label for="t-ctype">고객 구분 <i>*</i></label>
+              <select id="t-ctype" name="ctype" required><option value="">선택해 주세요</option><option>개인</option><option>개인사업자</option><option>법인</option></select>
+              <p class="err">고객 구분을 골라 주세요.</p></div>
+            <div class="field"><label for="t-biz">업종 · 규모</label><input id="t-biz" name="biz" type="text" placeholder="예) 제조업 / 연매출 50억 (선택)"></div>
+            <div class="field full" id="t-field-box"><label>상담 분야 <i>*</i> <small style="color:var(--ink-3);font-weight:400">여러 개 선택 가능</small></label>
+              <div class="chk-grid"><label><input type="checkbox" name="field" value="개인사업자 법인전환 및 영업권 평가"> 개인사업자 법인전환 및 영업권 평가</label><label><input type="checkbox" name="field" value="비상장 주식 이전 및 평가"> 비상장 주식 이전 및 평가</label><label><input type="checkbox" name="field" value="자기주식 취득 및 이익소각"> 자기주식 취득 및 이익소각</label><label><input type="checkbox" name="field" value="상속·증여를 활용한 자산이전"> 상속·증여를 활용한 자산이전</label><label><input type="checkbox" name="field" value="부동산 양도 및 증여"> 부동산 양도 및 증여</label></div>
+              <p class="err">상담 분야를 하나 이상 골라 주세요.</p></div>
+            <div class="field full"><label for="t-memo">상담 내용 요약 <i>*</i></label><textarea id="t-memo" name="memo" rows="4" placeholder="예) 60대 법인 대표, 자녀에게 비상장 주식을 넘기려 함. 주식 평가액과 증여세가 궁금함" required></textarea><p class="err">상담 내용을 간단히 적어 주세요.</p></div>
+            <div class="field full"><div class="cs-who" style="box-shadow:none;border:1px solid var(--line-strong);border-left:4px solid var(--gold);padding:16px 20px"><b>일정 · 장소</b><p style="font-size:15px">상담 요일 · 시간대와 장소는 신청 후 세무사님과 조율해 정합니다.</p></div></div>
+          </div>
+          <div class="consent" style="margin-top:18px">
+            <label><input type="checkbox" id="t-cagree"> 고객에게 세무사 동행을 안내하고 동의를 받았습니다 <i>*</i></label>
+            <p class="err" id="t-cagree-err">고객 동의 여부를 확인해 주세요.</p>
+          </div>
+          <div class="consent" style="margin-top:14px">
+            <p>수집 항목: 이름, 연락처, 소속, 카페 닉네임 · 이용 목적: 세무사 동행상담 접수 및 연락 · 보유 기간: 상담 종료 후 1년</p>
+            <label><input type="checkbox" id="t-agree"> 위 내용에 동의합니다 <i>*</i></label>
+            <p class="err" id="t-agree-err">개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+          <p class="tx-note">※ 신청 순서와 상담 내용에 따라 일정이 조율될 수 있습니다.<br>※ 신고·기장 등 실제 세무 업무가 필요한 경우 비용은 세무사님과 별도로 협의합니다.</p>
+          <button type="submit" class="btn btn-primary submit" id="txSubmit">세무사 동행상담 신청하기</button>
+          <p class="form-msg" id="txMsg" role="alert" hidden></p>
+        </div>
+      </form>
+      <div class="done" id="txDone" hidden>
+        <div class="done-ic">✓</div>
+        <h3>세무사 동행상담 신청이 접수되었습니다</h3>
+        <p class="done-msg" id="txDoneText"></p>
+        <p class="muted-sm">세무사님 일정이 확정되면 연구소에서 개별로 연락드립니다.</p>
+        <p class="draft-note" data-draft hidden>시안 안내: 신청서 저장(구글 시트)이 아직 연결되지 않았습니다.</p>
+        <div class="done-actions"><a class="btn btn-line" href="#home">메인으로</a></div>
+      </div>
+    </section>
+  </div></section>
+</div>
+
 <!-- 컨설팅 툴 (내용은 content.js 의 practice) -->
 <div class="view" data-view="practice" hidden>
   <section class="page-hero"><div class="wrap">
@@ -1404,6 +1491,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     <div class="link-grid">
       <a class="lcard" href="https://cafe.naver.com/kjh2218" target="_blank" rel="noopener"><b>네이버 카페</b><p>강의영상, PPT자료, 컨설팅 시트, 상담사례</p><span>바로가기 ›</span></a>
       <a class="lcard" href="https://naver.me/xIF0PuvX" target="_blank" rel="noopener"><b>세무사 Q&amp;A</b><p>정성교 세무사에게 세무 질문하기</p><span>질문하기 ›</span></a>
+      <a class="lcard" href="#tax"><b>세무사 동행상담</b><p>정성교 대표세무사가 고객 상담에 동행</p><span>신청하기 ›</span></a>
       <a class="lcard" href="http://pf.kakao.com/_nxhxnrX" target="_blank" rel="noopener"><b>카카오톡 채널</b><p>교육 일정과 공지를 가장 빠르게</p><span>채널 추가 ›</span></a>
     </div>
   </div></section>
@@ -1818,8 +1906,8 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 </script>
 <script>
 (function () {
-  var names = ["home", "about", "courses", "weekday", "weekday-apply", "membership", "consult", "online", "practice", "community", "apply", "curriculum", "monthly", "press"];
-  var MENU_OF = { weekday: "courses", "weekday-apply": "courses", curriculum: "courses", monthly: "courses", online: "membership" };
+  var names = ["home", "about", "courses", "weekday", "weekday-apply", "membership", "consult", "online", "practice", "community", "apply", "curriculum", "monthly", "press", "tax"];
+  var MENU_OF = { weekday: "courses", "weekday-apply": "courses", curriculum: "courses", monthly: "courses", online: "membership", tax: "consult" };
   var cur = "", prev = "home";
   function norm(h) { if (h === "tracks") h = "courses"; return names.indexOf(h) < 0 ? "home" : h; }
   function render(h) {
@@ -2282,6 +2370,52 @@ document.querySelectorAll(".chip").forEach(function (c) {
     }).catch(function () {
       msg.textContent = "신청서를 보내지 못했습니다. 잠시 후 다시 시도하시거나 카카오톡 채널로 문의해 주세요."; msg.hidden = false;
     }).then(function () { btn.disabled = false; btn.textContent = "동행상담 신청하기"; });
+  });
+})();
+</script>
+<script>
+/* 세무사 동행상담 신청서 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var f = $("txForm"); if (!f) return;
+  var ph = $("t-phone");
+  ph.addEventListener("input", function () {
+    var x = ph.value.replace(/\D/g, "").slice(0, 11);
+    ph.value = x.length > 7 ? x.replace(/(\d{3})(\d{3,4})(\d{4})/, "$1-$2-$3") : x.length > 3 ? x.slice(0, 3) + "-" + x.slice(3) : x;
+  });
+  f.querySelectorAll(".field input, .field select, .field textarea").forEach(function (el) {
+    var box = el.closest(".field");
+    el.addEventListener("input", function () { box.classList.remove("bad"); });
+    el.addEventListener("change", function () { box.classList.remove("bad"); });
+  });
+  ["t-cagree", "t-agree"].forEach(function (id) { $(id).addEventListener("change", function () { $(id + "-err").classList.remove("show"); }); });
+  function vals(name) { return Array.prototype.map.call(f.querySelectorAll('input[name="' + name + '"]:checked'), function (x) { return x.value; }); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    function bad(id, cond) { var el = $(id); var box = el.closest(".field") || el.parentNode; box.classList.toggle("bad", cond); if (cond) { ok = false; first = first || el; } }
+    bad("t-name", !f.name.value.trim());
+    bad("t-phone", !/^01\d-?\d{3,4}-?\d{4}$/.test(f.phone.value.trim()));
+    bad("t-org", !f.org.value.trim());
+    bad("t-ctype", !f.ctype.value);
+    var fields = vals("field");
+    $("t-field-box").classList.toggle("bad", !fields.length); if (!fields.length) { ok = false; first = first || f.querySelector('input[name="field"]'); }
+    bad("t-memo", !f.memo.value.trim());
+    ["t-cagree", "t-agree"].forEach(function (id) { var c = $(id); $(id + "-err").classList.toggle("show", !c.checked); if (!c.checked) { ok = false; first = first || c; } });
+    if (!ok) { first.focus(); return; }
+    var btn = $("txSubmit"); btn.disabled = true; btn.textContent = "보내는 중…";
+    var msg = $("txMsg"); msg.hidden = true;
+    window.sendForm("세무사동행", {
+      이름: f.name.value.trim(), 연락처: f.phone.value.trim(), 소속: f.org.value.trim(), 카페닉네임: f.nick.value.trim(),
+      고객구분: f.ctype.value, 업종규모: f.biz.value.trim(), 상담분야: fields.join(", "), 상담내용: f.memo.value.trim(),
+      고객동의: "예"
+    }).then(function () {
+      $("txDoneText").textContent = f.name.value.trim() + "님, 세무사 동행상담 신청이 접수되었습니다.";
+      f.hidden = true; $("txDone").hidden = false;
+      $("txFormSec").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      msg.textContent = "신청서를 보내지 못했습니다. 잠시 후 다시 시도하시거나 카카오톡 채널로 문의해 주세요."; msg.hidden = false;
+    }).then(function () { btn.disabled = false; btn.textContent = "세무사 동행상담 신청하기"; });
   });
 })();
 </script>
