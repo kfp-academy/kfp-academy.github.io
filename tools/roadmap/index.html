@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라이프 로드맵 상담 (1단계) 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#12294F;--navy2:#1D3A6B;--gold:#C9A961;--goldb:#DAAF3C;--cream:#FFF8E0;--orange:#D35400;--ink:#282828;--gray:#6E6E6E;--line:#DCDCDC;--bg:#F4F5F8;--card:#fff;--shadow:0 6px 24px rgba(18,41,79,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff}
+.hd{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hd b{font-size:16px}.hd small{display:block;color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.12em}
+.hd .sp{flex:1}
+.fp-sw{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6e3;cursor:pointer;user-select:none}
+.fp-sw input{appearance:none;width:40px;height:22px;border-radius:999px;background:#3a5486;position:relative;cursor:pointer;transition:.2s;margin:0}
+.fp-sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.fp-sw input:checked{background:var(--gold)}.fp-sw input:checked::after{left:21px}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+
+/* timeline */
+.tl{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 18px 8px;position:sticky;top:8px;z-index:5}
+.tl-h{display:flex;align-items:baseline;gap:10px;padding:0 6px}
+.tl.mini{padding:4px 14px 0}.tl.mini .tl-h span{display:none}
+.tl.mini #road{max-height:175px}
+.tl.mini #goalLegend{display:none}
+.tl-h b{font-size:15px;color:var(--navy)}.tl-h span{font-size:12.5px;color:var(--gray)}
+svg#road{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg text{font-family:inherit}
+
+/* steps */
+.prog{display:flex;gap:6px;margin:22px 0 12px;flex-wrap:wrap}
+.prog button{border:0;background:#e3e7ef;color:#7d879a;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.prog button.on{background:var(--navy);color:#fff}.prog button.done{background:#dfe8f8;color:var(--navy)}
+.step{display:none}.step.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.talk{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
+.bub{background:var(--card);border-radius:4px 18px 18px 18px;padding:16px 20px;box-shadow:var(--shadow);max-width:760px}
+.bub h2{margin:0 0 4px;font-size:21px;line-height:1.4;color:var(--navy);letter-spacing:-.02em}
+.bub p{margin:4px 0 0;color:#4a4f58}
+.ans{margin-left:54px;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:13px;font-weight:600;color:#5b6272}
+.f input,.f select{height:46px;border:1.5px solid #cfd6e3;border-radius:12px;padding:0 12px;font-size:17px;background:#fff;min-width:0}
+.f input:focus,.f select:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px var(--cream)}
+.f input.num{width:96px;text-align:right;font-weight:700}
+.unit{font-size:14px;color:var(--gray);margin-left:4px}
+.fam{display:grid;gap:10px;margin-top:14px}
+.fm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f7f8fb;border-radius:12px;padding:8px 10px}
+.fm select,.fm input{height:40px;border:1px solid #d5dbe6;border-radius:10px;padding:0 10px;font-size:15px;background:#fff}
+.fm input.nm{width:110px}.fm input.ag{width:70px;text-align:right}
+.x{border:0;background:none;color:#9aa3b5;font-size:20px;cursor:pointer;padding:0 6px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15.5px;cursor:pointer;min-height:46px}
+.b-or{background:var(--orange);color:#fff}.b-nv{background:var(--navy);color:#fff}.b-ln{background:#fff;color:var(--navy);border:1.5px solid #cfd6e3}
+.b-sm{padding:8px 14px;min-height:38px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1.5px solid #cfd6e3;background:#fff;border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0 54px}
+
+/* data card */
+.data{margin:14px 0 0 54px;border-radius:16px;background:#fff;border:1px solid #e4e8f0;overflow:hidden}
+.data .dh{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#f2f5fa;font-size:13px;font-weight:700;color:var(--navy)}
+.data .dh i{font-style:normal;background:var(--navy);color:var(--gold);border-radius:6px;padding:1px 7px;font-size:11px;letter-spacing:.06em}
+.data .db{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e9edf3}
+.dv{background:#fff;padding:14px 16px}
+.dv b{display:block;font-size:24px;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.dv b em{font-style:normal;font-size:14px;color:var(--gray);font-weight:600;margin-left:2px}
+.dv span{display:block;font-size:13px;color:#555;margin-top:3px}
+.dv.hl b{color:var(--orange)}
+.data .src{padding:8px 16px;font-size:11.5px;color:#7a8191;border-top:1px solid #eef1f5}
+
+/* FP guide */
+.fp{display:none;margin:12px 0 0 54px;background:var(--cream);border:1px solid var(--goldb);border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4a1e}
+.fp b{color:var(--navy)}
+body.fpon .fp{display:block}
+.hh-note{margin:0 0 14px;background:#FFF8E0;border:1px solid #EFD9A0;border-left:4px solid #C9A961;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a4a1e;line-height:1.6;word-break:keep-all}
+.hh-note b{color:#12294F}
+.demo-bar{display:none}
+body.demo .demo-bar{display:block;background:#FFF8E0;border-bottom:1px solid #DAAF3C;color:#5a4a1e;font-size:13.5px;padding:9px 16px;text-align:center;line-height:1.5}
+.demo-bar b{color:#fff;background:#D35400;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:12.5px}
+.demo-bar a{color:#12294F;font-weight:700;margin-left:6px;white-space:nowrap}
+body.demo [data-add],body.demo .x,body.demo #prepAdd,body.demo #goalAdd,body.demo #goalReset,body.demo #reset,body.demo #fpProp{display:none!important}
+body.demo .step .chip{pointer-events:none;opacity:.6}
+body.demo .step input:disabled,body.demo .step select:disabled{background:#F5F6F9;color:#282828;opacity:1;-webkit-text-fill-color:#282828}
+.five small.mb{display:none}
+.fp.prop{margin-left:0;margin-top:16px;padding:16px 18px;font-size:13.5px;line-height:1.65}
+.prop h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.prop .pi{background:#fff;border:1px solid #EFE3BF;border-radius:10px;padding:10px 14px;margin-top:10px}
+.prop .pi b.t{color:var(--navy);font-size:14.5px}.prop .pi .amt{float:right;color:var(--orange);font-weight:800}
+.prop .pi ul{margin:4px 0 0;padding-left:18px}.prop .say{color:#7a5d14;font-style:normal}
+.prop .lw{font-size:12px;color:#8a7a50;margin-top:10px}
+
+/* result numbers */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.bx{border-radius:16px;padding:16px 18px;background:#f7f8fb}
+.bx span{display:block;font-size:13px;color:var(--gray);font-weight:600}
+.bx b{display:block;font-size:28px;color:var(--navy);letter-spacing:-.03em;line-height:1.25;margin-top:2px}
+.bx small{display:block;font-size:12.5px;color:#666;margin-top:2px}
+.sepnote{margin-top:12px;border-radius:14px;background:#FFF8E0;border:1px solid #DAAF3C;padding:12px 16px;font-size:14.5px;line-height:1.65;color:#282828}
+.sepnote b{color:#D35400}
+.sepnote small{display:block;font-size:12.5px;color:#6E6E6E;margin-top:4px}
+.bx.or{background:#fff3ea}.bx.or b{color:var(--orange)}
+.bx.nv{background:var(--navy)}.bx.nv span,.bx.nv small{color:#c9d3e6}.bx.nv b{color:var(--gold)}
+.meter{margin-top:14px}
+.mt{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.bar{height:14px;border-radius:999px;background:#e9edf3;position:relative;overflow:visible}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--navy)}
+.bar .zone{position:absolute;top:-4px;bottom:-4px;border:2px dashed var(--gold);border-radius:999px}
+.note{font-size:12.5px;color:var(--gray);margin-top:10px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum .bx b{font-size:22px}
+.src-list{margin:16px 0 0;padding:14px 18px;background:#fff;border-radius:14px;border:1px solid #e4e8f0;font-size:12.5px;color:#596070}
+.src-list b{color:var(--navy);font-size:13px}
+.src-list ol{margin:6px 0 0;padding-left:18px}
+.disc{font-size:12px;color:#8a909c;margin-top:12px}
+@media (max-width:640px){
+  main{padding:14px 12px 50px}
+  .tl{padding:12px 6px 2px;border-radius:16px;position:static}
+  .av{display:none}.ans,.data,.fp,.nav{margin-left:0}
+  .bub h2{font-size:18.5px}
+  .sum{grid-template-columns:1fr}
+  .bx b{font-size:24px}
+}
+@media print{
+  header .fp-sw,.prog,.nav,.fp,.no-print{display:none!important}
+  body{background:#fff}.tl{position:static;box-shadow:none;border:1px solid #ddd}
+  .step{display:none!important}.step.print{display:block!important}
+}
+.pv-h{margin:18px 0 4px;font-size:16px;color:var(--navy)}
+.pv-head,.pv{display:grid;grid-template-columns:1.4fr 1fr 1fr 92px 30px;gap:8px;align-items:center}
+.pv-head{font-size:12px;font-weight:700;color:#7a8191;padding:0 10px;margin-top:6px}
+.pv-list{display:grid;gap:8px;margin:6px 0 10px}
+.pv{background:#f7f8fb;border-radius:12px;padding:8px 10px}
+.pv select,.pv input[type=number]{height:40px;border:1px solid #d5dbe6;border-radius:10px;padding:0 10px;font-size:15px;background:#fff;width:100%;min-width:0}
+.pv input[type=number]{text-align:right}
+.pv .w{display:flex;align-items:center;gap:4px}.pv .w span{font-size:12.5px;color:var(--gray);flex:none}
+.pv label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:#4a4f58;justify-content:center}
+.pv label.ck input{width:18px;height:18px;accent-color:var(--navy)}
+.pv.ins{background:#fff6ef}
+.bar .mk{position:absolute;top:-7px;bottom:-7px;width:3px;background:var(--orange);border-radius:2px}
+svg .drag{cursor:ew-resize}
+.hint{font-size:12.5px;color:var(--gold);font-weight:700}
+/* 단계별 인쇄 (한 단계 = A4 한 장) */
+.pbtn{border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pbtn:hover{background:rgba(201,169,97,.15)}
+#pp{position:absolute;left:-10000px;top:0;width:718px;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pp .pin{width:718px;background:#fff}
+#pp .step{display:block!important;animation:none}
+#pp .fp{display:none!important}
+#pp.withfp .fp{display:block!important}
+#pp .hint,#pp .chips,#pp [data-add],#pp .x,#pp .no-print,#pp .nav{display:none!important}
+#pp .bub,#pp .ans{box-shadow:none;border:1px solid #e4e8f0}
+#pp .phd{display:flex;align-items:baseline;gap:10px;background:#12294F;color:#fff;border-radius:10px;padding:8px 14px;margin-bottom:10px}
+#pp .phd b{font-size:15px}#pp .phd span{color:#C9A961;font-size:11px;font-weight:600}
+#pp .phd em{margin-left:auto;font-style:normal;color:#C9A961;font-weight:700;font-size:13px}
+#pp .ptl{border:1px solid #DCDCDC;border-radius:14px;padding:8px 10px 2px;margin-bottom:12px}
+#pp .ptl-h{font-size:13px;font-weight:700;color:#12294F;padding:0 4px}
+#pp .psvg{width:100%;height:auto;display:block}
+#pp .pft{margin-top:10px;font-size:10px;color:#8A8F99;text-align:center}
+#pp .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+#pp .p3c{border:1px solid #DCDCDC;border-left:4px solid #C9A961;border-radius:12px;padding:10px 12px;background:#fff}
+#pp .p3c h4{margin:0;font-size:14.5px;color:#12294F;display:flex;align-items:center}
+#pp .p3c h4 i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#12294F;color:#C9A961;font-size:11.5px;font-weight:800;margin-right:6px}
+#pp .p3c .q{margin:6px 0 8px;font-size:12px;color:#6E6E6E;line-height:1.45}
+#pp .p3c .v{font-size:22px;font-weight:800;color:#12294F;line-height:1.2}
+#pp .p3c .v.or{color:#D35400}#pp .p3c .v.gd{color:#9a7a2c}
+#pp .p3c .s{font-size:12px;color:#4a4f58;margin-top:4px;line-height:1.45}
+#pp .p3c ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:#282828}
+.avail{height:46px;min-width:150px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;border-radius:12px;background:var(--navy);color:var(--gold);font-size:19px;font-weight:800;border:1.5px solid var(--navy)}
+.avail.neg{background:#FFF3EA;color:var(--orange);border-color:var(--orange)}
+#oAvail2 b{color:var(--navy)}#oAvail2 b.neg{color:var(--orange)}
+.bar.ins2{margin-bottom:20px}
+.bar.ins2 #bInsA{left:0;width:0}
+.mk-l{position:absolute;top:19px;font-size:11px;color:var(--orange);font-weight:700;transform:translateX(-50%);white-space:nowrap}
+.ins-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#4a4f58}
+.ins-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ins-leg i.ln{width:3px;height:14px;background:var(--orange);border-radius:2px}
+.ins-leg b{color:var(--navy)}
+#pp .p3d .data{margin:10px 0 0}#pp .p3d .fp{margin:8px 0 0}
+@page{size:A4;margin:10mm}
+@media print{
+  body.pall>*:not(#pp){display:none!important}
+  body.pall #pp{position:static;left:auto;width:auto}
+  #pp .ppage{break-after:page;page-break-after:always}
+  #pp .ppage:last-child{break-after:auto;page-break-after:auto}
+}
+@media (max-width:640px){
+  .pv-head{display:none}
+  .pv{grid-template-columns:1fr 1fr 30px;grid-template-areas:"t t x" "m b b" "r r r"}
+  .pv>:nth-child(1){grid-area:t}.pv>:nth-child(2){grid-area:m}.pv>:nth-child(3){grid-area:b}.pv>:nth-child(4){grid-area:r;justify-content:flex-start}.pv>:nth-child(5){grid-area:x}
+}
+.pv-head.g,.pv.g{grid-template-columns:1.5fr 90px 1fr 110px 30px}
+.pv.g input[type=text]{height:40px;border:1px solid #d5dbe6;border-radius:10px;padding:0 10px;font-size:15px;background:#fff;width:100%;min-width:0}
+.pv.g .pm{font-weight:800;color:var(--navy);text-align:right;font-size:15px}
+.pv.g.off{opacity:.45}
+.five-wrap{overflow-x:auto;margin-top:6px}
+table.five{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.five th{background:var(--navy);color:#fff;font-weight:600;padding:9px 10px;text-align:left}
+table.five td{padding:10px;border-bottom:1px solid #eceff4;vertical-align:top}
+table.five td.r,table.five th.r{text-align:right;white-space:nowrap}
+table.five td b{color:var(--navy)}
+table.five .tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px}
+@media (max-width:640px){table.five{min-width:0;font-size:13.5px}table.five .cr{display:none}table.five small.mb{display:block;font-weight:400;font-size:12px;color:#6E6E6E;margin-top:2px;line-height:1.4}table.five th,table.five td{padding:10px 8px}}
+.tg.ins{background:#fff0e5;color:var(--orange)}.tg.sav{background:#e8eef9;color:var(--navy)}.tg.pen{background:#f6efdc;color:#8a6a1c}
+@media (max-width:640px){
+  .pv.g{grid-template-columns:1fr 1fr 30px;grid-template-areas:"t t x" "y a a" "p p p"}
+  .pv.g>:nth-child(1){grid-area:t}.pv.g>:nth-child(2){grid-area:y}.pv.g>:nth-child(3){grid-area:a}.pv.g>:nth-child(4){grid-area:p;text-align:left}.pv.g>:nth-child(5){grid-area:x}
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:2px 8px 10px;font-size:13px;color:#4a4f58}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{font-style:normal;width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);color:#8a6a1c;font-weight:800;font-size:11.5px;display:grid;place-items:center;background:#fff}
+.legend em{font-style:normal;color:var(--gray);font-size:12px}
+svg .dragv{cursor:grab;touch-action:none}
+svg .tap{cursor:pointer;touch-action:manipulation}
+
+/* 회원용 입장 코드 화면 */
+#gate[hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#12294F,#1D3A6B);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .gb{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 26px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+#gate .gl{display:inline-block;background:#12294F;color:#C9A961;font-size:11.5px;font-weight:700;letter-spacing:.1em;border-radius:6px;padding:3px 10px}
+#gate h2{margin:12px 0 4px;font-size:21px;color:#12294F}
+#gate p{margin:0;font-size:14px;color:#6E6E6E;line-height:1.6}
+#gate input{margin-top:18px;width:100%;height:52px;border:1.5px solid #cfd6e3;border-radius:12px;font-size:22px;}
+#gate input::placeholder{font-size:15px;letter-spacing:0;font-weight:500}
+#gate input{font-weight:800;text-align:center;letter-spacing:.3em}
+#gate input:focus{outline:0;border-color:#12294F;box-shadow:0 0 0 4px #FFF8E0}
+#gate button{margin-top:12px;width:100%;height:50px;border:0;border-radius:999px;background:#D35400;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#gate .ge{min-height:20px;margin-top:8px;font-size:13px;color:#D35400;font-weight:600}
+#gate .gs{margin-top:14px;font-size:12px;color:#8A8F99}
+.trial-bar{background:#FFF8E0;border-bottom:1px solid #DAAF3C;color:#5a4a1e;font-size:13.5px;padding:8px 16px;text-align:center}
+.trial-bar b{color:#fff;background:#12294F;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:12.5px}
+.who-tag{border:1px solid rgba(201,169,97,.6);color:#C9A961;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.who-in{color:#12294F;font-weight:700}
+.trial-bar .gr{color:#6E6E6E;font-size:12px;margin-left:8px;text-decoration:underline;white-space:nowrap}
+@media print{#gate,.trial-bar{display:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" hidden><div class="gb">
+  <span class="gl">K-재무설계연구소 · 회원 전용</span>
+  <h2 id="gT">라이프 로드맵 상담</h2>
+  <p id="gP">연구소에서 받으신 <b>입장 코드</b>를 넣어 주세요.<br><small style="color:#8A8F99">공통 코드든 내 개인 코드든 같은 칸에 넣으면 돼요.</small></p>
+  <div id="gF"><input id="gI" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="공통 코드 또는 개인 코드"><button id="gB">입장하기</button><div class="ge" id="gE"></div></div>
+  <div class="gs">코드는 카페 공지 또는 연구소 안내 문자에서 확인할 수 있어요.<br>링크와 코드는 다른 분께 공유하지 말아 주세요.</div>
+</div></div>
+<div class="trial-bar" id="trialBar"><b>회원 전용</b>유료회원과 수강생(수강한 달부터 3개월)이 쓰는 연구소 컨설팅 툴이에요. 입장 코드는 매달 바뀌어요. <a href="#" id="gateReset" class="gr">코드 다시 넣기</a></div>
+<script>
+(function () {
+  // ── 회원용 설정 (코드·기간을 바꿀 때 여기만 고치면 됩니다) ──
+  var GATE_HASH = 0;   // 공통 코드의 암호값 (공통 코드를 안 쓰려면 0) — 2월까지는 3355 하나로 통일, 3월 유료회원 코드는 여기에
+  var MEMBERS = [];             // 회원별 코드 [암호값, "이름"] — '회원코드 만들기'에서 만든 줄로 바꿔 넣기
+  var TRIAL_END = "";           // 이 날짜부터는 체험 종료 안내가 뜸 (끄려면 "")
+  var EVENT_HASH = 2085952261;   // 일반회원 무료 개방 코드의 암호값 (안 쓰려면 0)
+  var EVENT_END = "2027-03-01";  // 이 날짜부터 무료 개방 코드가 막힘 (2월 28일까지 사용)
+  // ─────────────────────────────────────────────
+  function h(t) { var x = 5381; for (var i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0; return x; }
+  function dec(b) { try { return decodeURIComponent(escape(atob(b))); } catch (e) { return ""; } }
+  var evOver = function () { return new Date() >= new Date(EVENT_END + "T00:00:00+09:00"); };
+  function who(hv) { if (EVENT_HASH && hv === EVENT_HASH) { if (evOver()) return null; window.KFP_EVENT = true; return ""; } if (GATE_HASH && hv === GATE_HASH) return ""; for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i][0] === hv) return dec(MEMBERS[i][1]); return null; }
+  var g = document.getElementById("gate"), K = "kfp_gate_v2";
+  function open(name) {
+    g.hidden = true;
+    if (window.KFP_EVENT) {
+      var ev = function () {
+        var tb = document.getElementById("trialBar");
+        if (tb) tb.innerHTML = '<b>무료 개방</b>2027년 2월 28일까지 카페 회원 모두 1단계를 무료로 쓰실 수 있어요. 3월부터는 유료회원 이상만 이용할 수 있어요.';
+        var b2 = document.getElementById("goStage2");
+        if (b2 && !document.getElementById("evNote")) b2.parentNode.insertAdjacentHTML("afterend", '<p id="evNote" class="note no-print" style="margin-top:10px">※ 2단계와 법인 툴은 <b>유료회원·수강생 전용</b>이에요. 유료회원 신청은 연구소 카페(cafe.naver.com/kjh2218)에서 할 수 있어요.</p>');
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ev); else ev();
+    }
+    if (!name) return;
+    window.KFP_WHO = name + " FP";
+    var put = function () {
+      var hd = document.querySelector("header .hd .sp");
+      if (hd && !document.getElementById("whoTag")) { var t = document.createElement("span"); t.id = "whoTag"; t.className = "who-tag"; t.textContent = name + " FP 전용"; hd.parentNode.insertBefore(t, hd); }
+      var tb = document.getElementById("trialBar"); if (tb && !tb.dataset.w) { tb.dataset.w = 1; tb.insertAdjacentHTML("beforeend", ' <span class="who-in">· ' + name.replace(/[<>&"]/g, "") + ' FP 전용</span>'); }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+  }
+  if (TRIAL_END && new Date() >= new Date(TRIAL_END + "T00:00:00+09:00")) {
+    document.getElementById("gT").textContent = "무료 체험 기간이 끝났어요";
+    document.getElementById("gP").innerHTML = "라이프 로드맵 상담을 써 주셔서 감사합니다.<br>계속 이용하시려면 <b>유료회원</b>으로 가입해 주세요.<br>문의: 카카오톡 채널 「주식회사 케이재무설계연구소」";
+    document.getElementById("gF").style.display = "none"; g.hidden = false; return;
+  }
+  document.getElementById("gateReset").addEventListener("click", function (e) { e.preventDefault(); try { localStorage.removeItem(K); } catch (x) {} location.reload(); });
+  var evEnded = false;
+  try { var sv = +localStorage.getItem(K); if (sv) { var nm = who(sv); if (nm !== null) { open(nm); return; } if (sv === EVENT_HASH) evEnded = true; localStorage.removeItem(K); } } catch (e) {}
+  if (evEnded) { document.getElementById("gT").textContent = "무료 개방 기간이 끝났어요"; document.getElementById("gP").innerHTML = "라이프 로드맵을 써 주셔서 감사합니다.<br>계속 쓰시려면 <b>유료회원</b>으로 가입하시고, 받으신 코드를 넣어 주세요."; }
+  g.hidden = false;
+  var inp = document.getElementById("gI");
+  function tryIn() {
+    var v = inp.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/\D/g, "");
+    var hv = h(v), nm = v ? who(hv) : null;
+    if (nm !== null) { try { localStorage.setItem(K, String(hv)); } catch (e) {} open(nm); }
+    else { document.getElementById("gE").textContent = (EVENT_HASH && hv === EVENT_HASH) ? "무료 개방 기간(2월 28일까지)이 끝났어요. 유료회원 코드를 넣어 주세요." : "코드가 맞지 않아요. 다시 확인해 주세요."; inp.select(); }
+  }
+  document.getElementById("gB").addEventListener("click", tryIn);
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") tryIn(); });
+  setTimeout(function () { inp.focus(); }, 100);
+})();
+</script>
+
+<div class="demo-bar"><b>예시 체험</b> 40세 · 4인 가족 예시로 보여 드려요. 입력칸은 잠겨 있고, 위 선의 점과 동그라미는 움직여 볼 수 있어요. <a href="../index.html#practice">고객 정보로 상담하려면 컨설팅 툴 구독 →</a></div>
+<header><div class="hd">
+  <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" transform="rotate(45 20 20)" fill="#1E6FD9"/><path d="M15.5 12v16M15.5 20l8-8M17.5 18.5l7 9.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  <div><b>라이프 로드맵 상담</b><small>K-재무설계연구소 · 1단계</small></div>
+  <div class="sp"></div>
+  <button class="pbtn" id="printIntro" title="1~3단계(지금 나는·일하는 기간·남은 인생)를 A4 한 장으로 인쇄해요">🖨 1~3단계 한 장</button>
+  <button class="pbtn" id="printAll" title="1~3단계는 한 장, 4~8단계는 한 장씩 (모두 6장) 인쇄해요">🖨 단계별 인쇄</button>
+  <label class="fp-sw" title="고객에게 화면을 보여 줄 때는 꺼 두세요"><input type="checkbox" id="fpSw"> FP 화법 보기</label>
+</div></header>
+
+<main>
+  <section class="tl" aria-label="라이프 로드맵">
+    <div class="tl-h"><b id="tlTitle">우리 가족의 인생 한 줄</b><span id="tlSub">질문에 답하면 선이 채워집니다</span></div>
+    <svg id="road" viewBox="0 0 1000 350" role="img" aria-label="인생 타임라인"></svg>
+    <div class="legend" id="goalLegend" hidden></div>
+  </section>
+
+  <nav class="prog" id="prog" aria-label="상담 단계"></nav>
+
+  <!-- 1. 지금 -->
+  <section class="step" data-t="지금 나는">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>먼저, 지금 우리 가족이 인생의 어디쯤 서 있는지 볼까요?</h2>
+      <p>긴 화살표 하나가 우리 인생이에요. 오늘의 나이를 점으로 찍어 볼게요.</p>
+    </div></div>
+    <div class="ans">
+      <p class="hh-note">1단계는 <b>가족 전체를 하나로 보는 큰 그림</b>이에요. 소득·생활비·준비 상품은 가족 합계로 넣고, 부부 각자의 보장과 연금은 2단계에서 따로 점검해요.</p>
+      <div class="row">
+        <div class="f"><label for="iName">고객님 성함 (선택)</label><input id="iName" placeholder="홍길동" style="width:150px"></div>
+        <div class="f"><label for="iAge">지금 나이</label><div><input id="iAge" class="num" type="number" inputmode="numeric" min="18" max="80" value="35"><span class="unit">세</span></div></div>
+        <div class="f"><label for="iSex">성별</label><select id="iSex"><option value="m">남성</option><option value="f">여성</option></select></div>
+      </div>
+      <div class="fam" id="fam"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn b-ln b-sm" data-add="배우자">+ 배우자</button>
+        <button class="btn b-ln b-sm" data-add="아들">+ 아들</button>
+        <button class="btn b-ln b-sm" data-add="딸">+ 딸</button>
+        <button class="btn b-ln b-sm" data-add="부모님">+ 부모님</button>
+      </div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "지금 이 점이 고객님이세요. 같은 날 사모님은 30세, 아이들은 6세, 4세죠. 이 점들이 함께 오른쪽으로 걸어갑니다." — 가족 나이를 직접 말하게 하면 대화가 자연스럽게 열립니다.</div>
+  </section>
+
+  <!-- 2. 일하는 기간 -->
+  <section class="step" data-t="일하는 기간">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>언제까지 일해서 돈을 벌 수 있을까요?</h2>
+      <p>두 번째 점을 찍어 볼게요. 그때 우리 가족은 몇 살일지도 함께 보세요.</p>
+    </div></div>
+    <div class="ans">
+      <p class="hint">위 선의 금색 점을 좌우로 끌어도 바뀌어요</p>
+      <div class="f"><label for="iRet">경제활동을 마칠 나이</label><div><input id="iRet" class="num" type="number" inputmode="numeric" min="40" max="85" value="65"><span class="unit">세</span></div></div>
+      <div class="chips" data-for="iRet"><button class="chip" data-v="55">55세</button><button class="chip" data-v="60">60세 (법정 정년)</button><button class="chip" data-v="65">65세</button><button class="chip" data-v="70">70세</button></div>
+      <p class="hh-note" style="margin:12px 0 0">맞벌이라면 <b>주 소득자(가구 소득이 대부분 끊기는 시점)</b> 기준으로 넣으세요. 배우자분이 더 일하시는 기간은 여유분이 되고, 2단계에서 따로 반영해요.</p>
+      <div class="big"><div class="bx nv"><span>돈을 벌 수 있는 기간</span><b id="oWork">30년</b><small id="oWork2">월급을 받는 횟수 약 360번</small></div></div>
+    </div>
+    <div class="data"><div class="dh"><i>DATA</i> 현실은 생각보다 빠릅니다</div>
+      <div class="db">
+        <div class="dv hl"><b>53<em>세</em></b><span>가장 오래 다닌 일자리를 그만둔 평균 나이</span></div>
+        <div class="dv"><b>60<em>세</em></b><span>법정 정년</span></div>
+        <div class="dv"><b>73.6<em>세</em></b><span>고령층이 일하고 싶어 하는 나이 (평균)</span></div>
+      </div>
+      <div class="src">출처: 국가데이터처 「2026년 5월 경제활동인구조사 고령층 부가조사」 (2026.8.5. 발표)</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "정년은 60세지만, 실제로 가장 오래 다닌 직장을 그만두는 평균은 53세예요. 고객님은 몇 세까지 지금 수입을 유지할 수 있다고 보세요?" — 고객이 직접 숫자를 고르게 하세요.</div>
+  </section>
+
+  <!-- 3. 기대수명 -->
+  <section class="step" data-t="남은 인생">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>그리고, 얼마나 오래 살게 될까요?</h2>
+      <p>마지막 점이에요. 일을 마친 뒤에도 인생은 꽤 길게 이어집니다.</p>
+    </div></div>
+    <div class="ans">
+      <p class="hint" style="color:var(--orange)">위 선의 주황 점을 좌우로 끌어도 바뀌어요</p>
+      <div class="f"><label for="iLife">준비할 기대수명</label><div><input id="iLife" class="num" type="number" inputmode="numeric" min="60" max="110" value="90"><span class="unit">세</span></div></div>
+      <div class="chips" data-for="iLife"><button class="chip" data-v="85">85세</button><button class="chip" data-v="90">90세</button><button class="chip" data-v="95">95세</button><button class="chip" data-v="100">100세</button></div>
+      <div class="big"><div class="bx or"><span>일을 마친 뒤 살아갈 기간</span><b id="oRest">25년</b><small>이 기간의 생활비는 어디서 올까요?</small></div></div>
+    </div>
+    <div class="data"><div class="dh"><i>DATA</i> 우리는 점점 더 오래 삽니다</div>
+      <div class="db">
+        <div class="dv"><b>83.7<em>세</em></b><span>2024년 출생아 기대수명 (남 80.8 · 여 86.6)</span></div>
+        <div class="dv hl"><b id="dLeft">83.7<em>세</em></b><span id="dLeft2">60세 남성이 기대할 수 있는 나이</span></div>
+        <div class="dv"><b>16.2<em>년</em></b><span>질병을 가진 채 사는 기간 (평균)</span></div>
+      </div>
+      <div class="src">출처: 국가데이터처 「2024년 생명표」 (2025.12.3. 발표) — 60세 기대여명 남 23.7년 · 여 28.4년</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "평균은 평균일 뿐이에요. 배우자 중 한 분은 평균보다 오래 사실 가능성이 큽니다. 준비는 90세 이상으로 잡는 게 안전해요."</div>
+  </section>
+
+  <!-- 4. 생활비 -->
+  <section class="step" data-t="생활비">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>일을 마친 뒤, 한 달에 얼마면 생활할 수 있을까요?</h2>
+      <p>지금 물가 기준으로 생각해 보세요. 같은 나이대가 답한 금액도 함께 보여 드릴게요.</p>
+    </div></div>
+    <div class="ans">
+      <p class="hint" style="color:var(--orange)">위 선의 주황 동그라미 옆 ▲▼를 눌러도 바뀌어요</p>
+      <div class="f"><label for="iLiving">은퇴 후 부부 월 생활비 (지금 돈 가치)</label><div><input id="iLiving" class="num" type="number" inputmode="numeric" min="50" max="2000" step="10" value="300"><span class="unit">만원</span></div></div>
+      <div class="chips" id="livChips"></div>
+      <div class="big">
+        <div class="bx or"><span>은퇴 후 필요한 생활비 합계</span><b id="oNeed">9억 원</b><small id="oNeed2">월 300만원 × 12개월 × 25년</small></div>
+      </div>
+    </div>
+    <div class="data"><div class="dh"><i>DATA</i> 50세 이상이 답한 노후 생활비</div>
+      <div class="db">
+        <div class="dv hl"><b>298.1<em>만원</em></b><span>부부 적정생활비 (월)</span></div>
+        <div class="dv"><b>216.6<em>만원</em></b><span>부부 최소생활비 (월)</span></div>
+        <div class="dv"><b>197.6<em>만원</em></b><span>개인 적정생활비 (월)</span></div>
+        <div class="dv"><b>139.2<em>만원</em></b><span>개인 최소생활비 (월)</span></div>
+      </div>
+      <div class="src">출처: 국민연금연구원 「2024년 국민노후보장패널조사 제10차 부가조사」 (2025.12.31. 발표) · 건강한 노년 가정</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "생활비는 정답이 없어요. 지금 한 달에 쓰시는 돈에서 자녀 교육비·대출 상환을 빼면 은퇴 후 생활비에 가까워요." — 최소와 적정 사이 어디쯤인지 고객이 고르게 하세요.</div>
+  </section>
+
+  <!-- 5. 인생 목표 -->
+  <section class="step" data-t="인생 목표">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>노후 말고도, 꼭 필요한 돈이 있지요?</h2>
+      <p>아이들 대학, 결혼과 독립, 내 집 마련처럼 시점이 정해진 목표를 선 위에 올려 볼게요.</p>
+    </div></div>
+    <div class="ans">
+      <div class="pv-head g"><span>목표</span><span>몇 년 뒤</span><span>필요한 돈 (지금 가치)</span><span>매달 준비</span><span></span></div>
+      <div id="goals" class="pv-list"></div>
+      <div class="chips" id="goalAdd">
+        <button class="chip" data-gadd="내 집 마련">+ 내 집 마련</button>
+        <button class="chip" data-gadd="자동차 교체">+ 자동차 교체</button>
+        <button class="chip" data-gadd="창업·사업 자금">+ 창업·사업 자금</button>
+        <button class="chip" data-gadd="기타 목표">+ 기타 목표</button>
+        <button class="chip" id="goalReset">↺ 자녀 목표 다시 만들기</button>
+      </div>
+      <div class="big"><div class="bx nv"><span>인생 목표를 위해 매달 준비할 돈</span><b id="oGoal">월 0만원</b><small id="oGoal2"></small></div></div>
+      <p class="sepnote" id="oGoalStep" style="display:none"></p>
+      <p class="note">자녀 교육자금은 20세, 결혼·독립자금은 30세에 필요하다고 보고 자동으로 만들었어요. 금액과 시점은 고객과 함께 바꾸세요.</p>
+    </div>
+    <div class="data"><div class="dh"><i>기준</i> 연구소 강의 기준값</div>
+      <div class="db">
+        <div class="dv"><b>6,000<em>만원</em></b><span>자녀 1명 교육자금 (대학 학자금 연 1,500만 × 4년)</span></div>
+        <div class="dv"><b>8,000<em>만원</em></b><span>아들 1명 결혼·독립자금</span></div>
+        <div class="dv"><b>3,000<em>만원</em></b><span>딸 1명 결혼·독립자금 (성별을 정하지 않으면 평균 5,500만원)</span></div>
+      </div>
+      <div class="src">K-재무설계연구소 백지설계 강의 기준 · 공식 통계가 아닌 상담용 기준값입니다</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "첫째가 대학 갈 때가 14년 뒤예요. 그때 학자금이 한꺼번에 필요하죠. 노후와 겹치지 않게 지금부터 나눠서 준비해 두는 거예요." — 고객이 직접 목표를 더하게 하세요.</div>
+  </section>
+
+  <!-- 5. 연금과 부족분 -->
+  <section class="step" data-t="함께 준비">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>이 돈은, 일하는 지금부터 함께 준비해야 합니다</h2>
+      <p>국민연금이 일부를 채워 주지만, 나머지는 경제활동 기간에 미리 모아야 해요.</p>
+      <p class="hint" style="color:var(--orange);margin-top:8px">위 선의 주황 동그라미(은퇴 후 생활비)를 일하는 기간 쪽으로 끌어 보세요. 눌러도 옮겨져요.</p>
+    </div></div>
+    <div class="ans">
+      <div class="row">
+        <div class="f"><label for="iPension">예상 공적연금 (월, 부부 합계)</label><div><input id="iPension" class="num" type="number" inputmode="numeric" min="0" max="1000" step="5" value="88"><span class="unit">만원</span></div></div>
+        <div class="f"><label for="iRate">모으는 동안 기대 수익률 (연)</label><select id="iRate"><option value="0">0% (그냥 모으기)</option><option value="2">2%</option><option value="3" selected>3%</option><option value="4">4%</option><option value="5">5%</option></select></div>
+        <div class="f"><label for="iPAge">공적연금 받기 시작하는 나이</label><div><input id="iPAge" class="num" type="number" inputmode="numeric" min="55" max="75" value="65"><span class="unit">세</span></div></div>
+      </div>
+      <p class="note">예상 연금액을 모르면 국민연금공단 '내 연금 알아보기'에서 확인할 수 있어요. 기본값 88만원은 고령층 월평균 연금 수령액이에요.<br>국민연금은 <b>1969년 이후 출생자는 65세부터</b> 받아요(국민연금법 제61조·부칙). 일을 그보다 일찍 마치면 그사이는 연금 없이 생활비 전부를 준비해야 해요.</p>
+      <div class="big">
+        <div class="bx"><span>은퇴 후 부족한 생활비</span><b id="oGap">월 212만원</b><small id="oGap2">합계 6억 3,600만원</small></div>
+        <div class="bx nv"><span>노후를 위해 매달 준비할 금액</span><b id="oSave">월 106만원</b><small id="oSave2">연 3%로 30년 모을 때</small></div>
+      </div>
+      <div class="big"><div class="bx or"><span>노후 + 인생 목표, 매달 준비할 돈 합계</span><b id="oTotal">월 0만원</b><small id="oTotal2"></small></div></div>
+      <div class="sepnote" id="oSep"></div>
+    </div>
+    <div class="data"><div class="dh"><i>DATA</i> 연금만으로는 부족합니다</div>
+      <div class="db">
+        <div class="dv hl"><b>88<em>만원</em></b><span>고령층 월평균 연금 수령액 (남 113 · 여 61)</span></div>
+        <div class="dv"><b>52.7<em>%</em></b><span>고령층 중 연금을 받는 사람의 비율</span></div>
+        <div class="dv"><b>86.6<em>%</em></b><span>예상 연금 수령액을 모르는 공적연금 가입자</span></div>
+      </div>
+      <div class="src">출처: 국가데이터처 「2026년 5월 고령층 부가조사」 · 국민연금연구원 「제10차 부가조사」</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "은퇴 후 25년을 위해, 일하는 30년 동안 조금씩 나눠서 준비하는 거예요. 늦게 시작할수록 한 달에 모아야 할 돈이 커집니다." — 은퇴 나이를 1~2년 바꿔 보며 차이를 보여 주세요.</div>
+  </section>
+
+  <!-- 6. 소득 대비 점검 -->
+  <section class="step" data-t="현실 점검">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2>지금 하고 있는 준비와 소득으로 점검해 볼까요?</h2>
+      <p>정확하지 않아도 괜찮아요. 대략적인 월 소득과 지금 준비하고 있는 것을 알려 주세요.</p>
+    </div></div>
+    <div class="ans">
+      <div class="row">
+        <div class="f"><label for="iIncome">가구 월 소득 (세후, 맞벌이면 합계)</label><div><input id="iIncome" class="num" type="number" inputmode="numeric" min="0" max="10000" step="10" value="500"><span class="unit">만원</span></div></div>
+        <div class="f"><label for="iNow">지금 가구 한 달 생활비</label><div><input id="iNow" class="num" type="number" inputmode="numeric" min="0" max="10000" step="10" value="300"><span class="unit">만원</span></div></div>
+        <div class="f"><label>매달 남는 돈 (소득 − 생활비 − 넣는 돈)</label><div class="avail" id="oAvail">—</div></div>
+        <p class="note" id="oAvail2" style="flex-basis:100%;margin:2px 0 0"></p>
+        <p class="note" style="flex-basis:100%;margin:2px 0 0">※ 주택담보대출이 있으면 <b>매달 갚는 원리금을 생활비에 포함</b>해서 적어 주세요. 대출이 <b>일을 마치는 나이 이후까지 남는지</b>는 꼭 확인해 보세요. 살고 있는 집은 노후자금 계산에 넣지 않았어요 (주택연금·집 줄이기는 2단계).</p>
+      </div>
+      <h3 class="pv-h">지금 준비하고 있는 것</h3>
+      <p class="note" style="margin-top:0">보험, 연금, 저축, 투자 등 <b>가족 모두의 것을 합쳐서</b> 적어 주세요. 모르는 칸은 비워 두셔도 돼요.<br>※ 매달 넣는 돈은 <b>일을 마칠 때(<span id="pRet">65</span>세)까지 계속 넣는다</b>고 보고 계산해요. 납입이 일찍 끝나는 상품은 2단계에서 정확히 반영해요.</p>
+      <p class="hh-note" style="margin:6px 0 8px">보장성 보험은 두 가지로 나눠 적어요. <b>순수보장형 보험</b>은 실손·자동차보험처럼 돌려받는 돈이 없는 소멸형이고, <b>보장성 자산(환급형)</b>은 적립금이 쌓이는 보험이에요. 환급형은 지금까지 쌓인 적립금을 적고, 노후에 쓸 돈이면 '노후용'에 체크하세요. <b>환급형은 원금만 보장되므로 수익률 0%</b>로 계산해요.<br><b>퇴직금(회사 적립)</b>은 지금까지 쌓인 퇴직금(추계액 또는 퇴직연금 적립금)과 회사가 매달 쌓아 주는 금액(보통 월급의 약 1/12)을 적어요. 내 소득에서 나가는 돈이 아니라서 '매달 남는 돈' 계산에서는 빼요.</p>
+      <div class="pv-head"><span>종류</span><span>매달 넣는 돈</span><span>지금까지 모은 돈</span><span>노후에 쓸 돈</span><span></span></div>
+      <div id="preps" class="pv-list"></div>
+      <div class="chips" id="prepAdd"></div>
+      <div class="big" id="prepRes"></div>
+      <div class="meter">
+        <div class="mt"><b>노후 준비 (매달)</b><span id="mSave"></span></div>
+        <div class="bar"><i id="bSave"></i><div class="zone" id="zSave"></div></div>
+        <p class="note" id="nSave"></p>
+      </div>
+      <div class="meter">
+        <div class="mt"><b>인생 목표 준비 (매달)</b><span id="mGoal"></span></div>
+        <div class="bar"><i id="bGoal" style="background:var(--gold)"></i><div class="zone" id="zGoal"></div></div>
+        <p class="note" id="nGoal"></p>
+      </div>
+      <div class="meter">
+        <div class="mt"><b>① 순수보장형 보험료 <small style="color:var(--gray);font-weight:500">적정: 소득의 5~10%</small></b><span id="mIns">—</span></div>
+        <div class="bar"><i id="bIns" style="background:var(--orange)"></i><div class="zone" id="zIns"></div></div>
+        <p class="note" id="nIns"></p>
+      </div>
+      <div class="meter">
+        <div class="mt"><b>② 전체 보장성 보험료 <small style="color:var(--gray);font-weight:500">적정: 소득의 30% 이내</small></b><span id="mInsT">—</span></div>
+        <div class="bar ins2"><i id="bInsP2" style="background:var(--orange)"></i><i id="bInsA" style="background:#B8913A"></i><div class="mk" id="mk30"></div><span class="mk-l" id="mk30l">30%</span></div>
+        <div class="ins-leg"><span><i style="background:#D35400"></i>순수보장형 <b id="mInsP"></b></span><span><i style="background:#B8913A"></i>보장성 자산(환급형) <b id="mInsA"></b></span><span><i class="ln"></i>적정 30% 이내</span></div>
+        <p class="note" id="nInsA"></p>
+      </div>
+    </div>
+    <div class="data"><div class="dh"><i>DATA</i> 다른 가구는 어떻게 하고 있을까요</div>
+      <div class="db">
+        <div class="dv"><b>29.6<em>%</em></b><span>평균 가구가 쓰고 남기는 비율 (흑자율: 흑자액 127.6만 ÷ 처분가능소득 430.6만)</span></div>
+        <div class="dv hl"><b>5~10<em>%</em></b><span>소비자가 적정하다고 본 소득 대비 보험료 (응답 40.7%)</span></div>
+        <div class="dv"><b>18<em>%</em></b><span>실제 가구의 소득 대비 보험료 (평균 103.4만원)</span></div>
+      </div>
+      <div class="src">출처: 국가데이터처 「2026년 3/4분기 가계동향조사」 (2026.11.26.) · 금융소비자연맹 「가계 보험가입 적정성 비교조사」 — 보험료 비율은 정부 공식 기준이 아닌 조사 결과입니다</div>
+    </div>
+    <div class="fp"><b>FP 화법</b> · "이미 준비하고 계신 것부터 볼게요. 연금저축이나 퇴직연금처럼 노후에 쓸 돈은 필요한 금액에서 빼 드릴게요. 보장은 지금의 생활을 지키는 울타리, 저축은 미래의 생활비예요. 둘 다 소득 안에서 균형을 잡아야 오래 갑니다." — 숫자가 무리하면 은퇴 나이·생활비를 함께 조정해 보세요.</div>
+  </section>
+
+  <!-- 7. 요약 -->
+  <section class="step print" data-t="한눈에">
+    <div class="talk"><div class="av">FP</div><div class="bub">
+      <h2 id="sTitle">우리 가족의 라이프 로드맵</h2>
+      <p>오늘 함께 그린 인생 한 줄을 정리했어요. 인쇄해서 가져가셔도 됩니다.</p>
+    </div></div>
+    <div class="ans">
+      <div class="sum" id="sumBox"></div>
+      <h3 class="pv-h" style="margin-top:22px">우리 가족 5대 재무자금 + 긴급 예비자금</h3>
+      <div class="five-wrap"><table class="five" id="fiveTbl"></table></div>
+      <p class="note">※ 가족 전체 기준이에요. 보장(①⑤)과 연금(④)을 부부가 각자 얼마나 준비했는지는 2단계에서 나눠 점검합니다.</p>
+      <div class="fp prop" id="fpProp"></div>
+      <div class="src-list"><b>이 상담에 쓴 공식 자료</b><ol>
+        <li>국가데이터처, 2024년 생명표 (2025.12.3.)</li>
+        <li>국가데이터처, 2026년 5월 경제활동인구조사 고령층 부가조사 (2026.8.5.)</li>
+        <li>국민연금연구원, 2024년 국민노후보장패널조사 제10차 부가조사 (2025.12.31.)</li>
+        <li>국가데이터처, 2026년 3/4분기 가계동향조사 (2026.11.26.)</li>
+        <li>금융소비자연맹, 가계 보험가입 적정성 비교조사 (보험료 비율 참고)</li>
+      </ol></div>
+      <p class="disc">이 결과는 지금 돈의 가치로 계산한 참고용 추정치이며, 물가와 세금, 실제 수익률에 따라 달라질 수 있습니다. 정확한 설계는 자산·부채·소득·지출 정보를 바탕으로 한 2단계 상담에서 진행합니다.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" class="no-print">
+        <button class="btn b-or" id="goStage2">2단계: 내 정보로 정확한 제안서 만들기 →</button>
+        <button class="btn b-ln" id="printSum">인쇄 / PDF 저장</button>
+        <button class="btn b-ln" id="reset">새 상담</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="nav no-print"><button class="btn b-ln" id="prev">← 이전</button><button class="btn b-ln b-sm" id="printOne" title="지금 단계를 A4 한 장으로 인쇄해요">🖨 이 단계 인쇄</button><button class="btn b-nv" id="next">다음 →</button></div>
+  <p class="copy" style="margin:18px 0 0;font-size:11.5px;color:#8A8F99;line-height:1.5;word-break:keep-all;text-align:center">ⓒ 2026 ㈜ K-재무설계연구소. 이 자료는 K-재무설계연구소 고유의 자료로 저작권법의 보호를 받습니다. 사전 서면 동의 없이 복제·배포·전송·변형하거나 상업적으로 이용할 수 없습니다.</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = false;   // 홈페이지 공개용은 true : 예시 가족으로 고정, 입력 잠금, 저장 안 함
+  var KEY = "kfp_roadmap_v5", DRAG = null, FORCEW = false;   // v5: 예시 가족 기본값으로 새로 시작
+  var INS_P = "순수보장형 보험", INS_A = "보장성 자산(환급형)", RETIRE = "퇴직금(회사 적립)";
+  function isPure(t) { return t === INS_P || t === "보장성 보험"; }
+  var $ = function (id) { return document.getElementById(id); };
+  var steps = [].slice.call(document.querySelectorAll(".step"));
+  var cur = 0;
+  // 처음 화면 기본값 = 연구소 예시 가족 (40세 대기업 외벌이 · 배우자 36세 · 아들 8세 · 딸 6세)
+  var S = { name: "", age: 40, sex: "m", fam: [{ rel: "배우자", name: "", age: 36 }, { rel: "아들", name: "", age: 8 }, { rel: "딸", name: "", age: 6 }],
+            ret: 60, life: 90, living: 300, pension: 150, pAge: 65, rate: 3, income: 600, now: 400, goals: null, moved: false, step: 0,
+            preps: [{ type: "순수보장형 보험", m: 30, b: 0, r: false }, { type: "연금저축·IRP", m: 30, b: 0, r: true }] };
+  if (DEMO) {
+    // 체험 예시: 본인 40세(대기업 외벌이) · 배우자 36세 · 첫째 아들 8세 · 둘째 딸 6세 / 보험 월 30만 · 연금저축 월 30만 · 적금 없음
+    S = { name: "", age: 40, sex: "m", fam: [{ rel: "배우자", name: "", age: 36 }, { rel: "아들", name: "", age: 8 }, { rel: "딸", name: "", age: 6 }],
+          ret: 60, life: 90, living: 300, pension: 150, pAge: 65, rate: 3, income: 600, now: 400, moved: false, step: 0,
+          goals: null, insSplit: true, retSplit: true,
+          preps: [{ type: "순수보장형 보험", m: 30, b: 0, r: false }, { type: "연금저축·IRP", m: 30, b: 0, r: true }] };
+    document.body.classList.add("demo");
+  } else { try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv) S = Object.assign(S, sv); } catch (e) {} }
+  (S.preps || []).forEach(function (x) { if (x.type === "보장성 보험") x.type = INS_P; });   // 예전 저장값 바꾸기
+  // 보장성 자산(환급형) 줄을 순수보장형 바로 아래에 기본으로 둠 (한 번만)
+  if (!S.insSplit) {
+    S.preps = S.preps || [];
+    if (!S.preps.some(function (x) { return x.type === INS_A; })) {
+      var pi0 = -1; S.preps.forEach(function (x, i) { if (x.type === INS_P && pi0 < 0) pi0 = i; });
+      S.preps.splice(pi0 + 1, 0, { type: INS_A, m: 0, b: 0, r: true });
+    }
+    S.insSplit = true;
+  }
+  // 퇴직금(회사 적립) 줄을 기본으로 둠 (한 번만)
+  if (!S.retSplit) {
+    S.preps = S.preps || [];
+    if (!S.preps.some(function (x) { return x.type === RETIRE; })) {
+      var ai0 = -1; S.preps.forEach(function (x, i) { if (x.type === INS_A || x.type === INS_P) ai0 = i; });
+      S.preps.splice(ai0 + 1, 0, { type: RETIRE, m: 0, b: 0, r: true });
+    }
+    S.retSplit = true;
+  }
+  function save() { if (DEMO) { lock(); return; } try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function lock() { document.querySelectorAll(".step input, .step select, .step textarea").forEach(function (el) { el.disabled = true; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function n(v, d) { v = parseFloat(v); return isFinite(v) ? v : d; }
+  function man(v) { // 만원 → 읽기 쉬운 글자
+    v = Math.round(v);
+    if (Math.abs(v) >= 10000) { var e = Math.floor(v / 10000), r = Math.round(v % 10000); return e + "억" + (r ? " " + r.toLocaleString() + "만" : "") + " 원"; }
+    return v.toLocaleString() + "만원";
+  }
+  (function () {
+    var tl = document.querySelector(".tl"), on = false;
+    function chk() { var y = window.scrollY, m = window.innerWidth >= 641 && (on ? y > 40 : y > 260); if (m !== on) { on = m; tl.classList.toggle("mini", m); road(); } }
+    window.addEventListener("scroll", chk, { passive: true }); window.addEventListener("resize", chk);
+  })();
+  function calc() {
+    var work = Math.max(0, S.ret - S.age), rest = Math.max(0, S.life - S.ret);
+    var need = S.living * 12 * rest;
+    // 공적연금은 받는 나이(기본 65세)부터: 그 전 은퇴 기간(소득 공백)은 생활비 전부가 부족분
+    var pStart = Math.max(S.ret, n(S.pAge, 65)), noPen = Math.max(0, Math.min(S.life, pStart) - S.ret), withPen = Math.max(0, S.life - Math.max(S.ret, pStart));
+    var gapM = Math.max(0, S.living - S.pension), gap = S.living * 12 * noPen + gapM * 12 * withPen;
+    var months = work * 12, r = S.rate / 100 / 12, pmt = 0;
+    if (months > 0) pmt = r > 0 ? gap * r / (Math.pow(1 + r, months) - 1) : gap / months;
+    // 이미 준비 중인 것 (노후에 쓸 돈으로 표시한 것만 반영)
+    var P = S.preps || [], ins = 0, saveM = 0, retM = 0, retB = 0;
+    var insP = 0, insA = 0;   // 순수보장형 / 보장성 자산(환급형) : 환급형은 보험료에도, 저축(노후용 체크 시 노후 준비)에도 들어감
+    var retMo = 0, retBo = 0, mA = 0, bA = 0, compM = 0;   // compM : 회사가 쌓아 주는 퇴직금 (내 소득에서 나가지 않음)
+    P.forEach(function (x) { if (x.type === RETIRE) compM += n(x.m, 0); });   // 노후용 중 보장성 자산(환급형)은 원금만 보장 → 수익률 0%
+    P.forEach(function (x) { var m = n(x.m, 0), b = n(x.b, 0); if (isPure(x.type)) { ins += m; insP += m; } else { if (x.type === INS_A) { ins += m; insA += m; } saveM += m; if (x.r) { retM += m; retB += b; if (x.type === INS_A) { mA += m; bA += b; } else { retMo += m; retBo += b; } } } });
+    var ra = S.rate / 100, fvBo = retBo * Math.pow(1 + ra, work), fvA = bA + mA * months, fvB = fvBo + bA;
+    var af = months > 0 ? (r > 0 ? (Math.pow(1 + r, months) - 1) / r : months) : 0;   // 매달 1만원을 은퇴까지 넣으면 쌓이는 돈
+    var pmt2 = af > 0 ? Math.max(0, retM + (gap - fvBo - fvA - retMo * af) / af) : 0;   // 필요한 매달 금액 (환급형은 0%로 쌓임)
+    var addM = Math.max(0, pmt2 - retM);
+    // 인생 목표
+    var G = (S.goals || []).filter(function (g) { return g.on !== false; }), goalM = 0, goalSum = 0;
+    var otherB = 0; P.forEach(function (x) { if (!isPure(x.type) && !x.r) otherB += n(x.b, 0); });
+    var rem = otherB, usedB = 0;
+    G.slice().sort(function (a, b) { return n(a.y, 0) - n(b.y, 0); }).forEach(function (g) {
+      var yy = Math.max(0, n(g.y, 0)), a = n(g.a, 0), grow = Math.pow(1 + ra, yy), use = Math.min(a, rem * grow);
+      g._use = use; if (use > 0) { rem -= use / grow; usedB += use / grow; } g._need = a - use;
+    });
+    G.forEach(function (g) { var mo = Math.round(n(g.y, 0) * 12), a = g._need; goalSum += n(g.a, 0); g._pm = mo > 0 ? (r > 0 ? a * r / (Math.pow(1 + r, mo) - 1) : a / mo) : 0; goalM += g._pm; });
+    var otherM = saveM - retM, goalAdd = Math.max(0, goalM - otherM);
+    return { work: work, rest: rest, need: need, gapM: gapM, gap: gap, pmt: pmt, ins: ins, insP: insP, insA: insA, saveM: saveM, retM: retM, retB: retB, fvB: fvB, pmt2: pmt2, addM: addM, goalM: goalM, goalSum: goalSum, otherM: otherM, goalAdd: goalAdd, otherB: otherB, usedB: usedB, compM: compM, noPen: noPen, withPen: withPen };
+  }
+
+  /* ---------- 가족 입력 ---------- */
+  function drawFam() {
+    $("fam").innerHTML = S.fam.map(function (f, i) {
+      return '<div class="fm"><select data-i="' + i + '" data-k="rel">' + ["배우자", "아들", "딸", "자녀", "부모님", "기타"].map(function (r) { return '<option' + (r === f.rel ? " selected" : "") + '>' + r + '</option>'; }).join("") + '</select>' +
+        '<input class="nm" data-i="' + i + '" data-k="name" placeholder="이름(선택)" value="' + esc(f.name) + '">' +
+        '<input class="ag" data-i="' + i + '" data-k="age" type="number" inputmode="numeric" value="' + esc(f.age) + '"><span class="unit">세</span>' +
+        '<button class="x" data-del="' + i + '" aria-label="삭제">×</button></div>';
+    }).join("");
+  }
+  $("fam").addEventListener("input", function (e) { var t = e.target, i = t.getAttribute("data-i"); if (i == null) return; var k = t.getAttribute("data-k"); S.fam[i][k] = k === "age" ? n(t.value, 0) : t.value; update(); });
+  $("fam").addEventListener("change", function (e) { var t = e.target, i = t.getAttribute("data-i"); if (i == null) return; S.fam[i][t.getAttribute("data-k")] = t.value; update(); });
+  $("fam").addEventListener("click", function (e) { var d = e.target.getAttribute("data-del"); if (d != null) { S.fam.splice(+d, 1); drawFam(); update(); } });
+  document.querySelectorAll("[data-add]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var rel = b.getAttribute("data-add"), age = rel === "배우자" ? S.age : rel === "부모님" ? S.age + 30 : Math.max(1, S.age - 30);
+      if (S.fam.length >= 6) return; S.fam.push({ rel: rel, name: "", age: age }); drawFam(); update();
+    });
+  });
+
+
+  /* ---------- 지금 준비하고 있는 것 ---------- */
+  var TYPES = [INS_P, INS_A, RETIRE, "연금저축·IRP", "연금보험", "퇴직연금(개인부담)", "적금·예금", "펀드·주식 투자", "부동산·임대", "기타"];
+  var RET_DEFAULT = { "보장성 자산(환급형)": true, "퇴직금(회사 적립)": true, "연금저축·IRP": true, "연금보험": true, "퇴직연금(개인부담)": true };
+  function drawPreps() {
+    $("preps").innerHTML = (S.preps || []).map(function (x, i) {
+      var ins = isPure(x.type), asset = x.type === INS_A;
+      return '<div class="pv' + (ins ? " ins" : "") + '"><select data-p="' + i + '" data-k="type">' + TYPES.map(function (t) { return '<option' + (t === x.type ? " selected" : "") + '>' + t + '</option>'; }).join("") + '</select>' +
+        '<div class="w"><input type="number" inputmode="numeric" data-p="' + i + '" data-k="m" value="' + esc(x.m) + '" placeholder="0"><span>만원/월</span></div>' +
+        '<div class="w"><input type="number" inputmode="numeric" data-p="' + i + '" data-k="b" value="' + (ins ? "" : esc(x.b)) + '" placeholder="' + (ins ? "—" : asset ? "적립금" : x.type === RETIRE ? "추계액" : "0") + '"' + (ins ? " disabled" : "") + '><span>만원</span></div>' +
+        (ins ? '<label class="ck" style="color:#b0b6c2">보장용</label>' : '<label class="ck"><input type="checkbox" data-p="' + i + '" data-k="r"' + (x.r ? " checked" : "") + '>노후용</label>') +
+        '<button class="x" data-pdel="' + i + '" aria-label="삭제">×</button></div>';
+    }).join("") || '<p class="note" style="margin:0">아직 적은 항목이 없어요. 아래에서 골라 추가하세요.</p>';
+    $("prepAdd").innerHTML = TYPES.map(function (t) { return '<button class="chip" data-padd="' + t + '">+ ' + t + '</button>'; }).join("");
+  }
+  $("preps").addEventListener("input", function (e) { var t = e.target, i = t.getAttribute("data-p"); if (i == null || t.type === "checkbox" || t.tagName === "SELECT") return; S.preps[i][t.getAttribute("data-k")] = n(t.value, 0); update(); });
+  $("preps").addEventListener("change", function (e) {
+    var t = e.target, i = t.getAttribute("data-p"); if (i == null) return; var k = t.getAttribute("data-k");
+    if (k === "r") S.preps[i].r = t.checked;
+    else if (k === "type") { S.preps[i].type = t.value; S.preps[i].r = !!RET_DEFAULT[t.value]; drawPreps(); }
+    update();
+  });
+  $("preps").addEventListener("click", function (e) { var d = e.target.getAttribute("data-pdel"); if (d != null) { S.preps.splice(+d, 1); drawPreps(); update(); } });
+  $("prepAdd").addEventListener("click", function (e) { var b = e.target.closest("[data-padd]"); if (!b) return; var t = b.getAttribute("data-padd"); if ((S.preps || []).length >= 12) return; S.preps.push({ type: t, m: 0, b: 0, r: !!RET_DEFAULT[t] }); drawPreps(); update(); var L = $("preps").querySelectorAll('input[data-k="m"]'); if (L.length) L[L.length - 1].focus(); });
+
+
+  /* ---------- 인생 목표 ---------- */
+  var ORD = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
+  function autoGoals() {
+    var L = [], k = 0;
+    S.fam.forEach(function (f) {
+      if (f.rel !== "자녀" && f.rel !== "아들" && f.rel !== "딸") return;
+      var nm = f.name || ((ORD[k] || "자녀") + (f.rel === "자녀" ? "" : " " + f.rel)); k++; var a = n(f.age, 0);
+      var mar = f.rel === "아들" ? 8000 : f.rel === "딸" ? 3000 : 5500;   // 연구소 기준: 아들 8,000 · 딸 3,000 · 성별 모름 5,500
+      if (20 - a > 0) L.push({ name: nm + " 교육자금", y: 20 - a, a: 6000, on: true, auto: true });
+      if (30 - a > 0) L.push({ name: nm + " 결혼·독립자금", y: 30 - a, a: mar, on: true, auto: true });
+    });
+    return L;
+  }
+  function drawGoals() {
+    if (!S.goals) S.goals = autoGoals();
+    var c = calc();
+    $("goals").innerHTML = S.goals.map(function (g, i) {
+      return '<div class="pv g' + (g.on === false ? " off" : "") + '"><input type="text" data-g="' + i + '" data-k="name" value="' + esc(g.name) + '">' +
+        '<div class="w"><input type="number" inputmode="numeric" data-g="' + i + '" data-k="y" value="' + esc(g.y) + '"><span>년 뒤</span></div>' +
+        '<div class="w"><input type="number" inputmode="numeric" data-g="' + i + '" data-k="a" value="' + esc(g.a) + '"><span>만원</span></div>' +
+        '<span class="pm" data-pm="' + i + '">' + (g.on === false ? "제외" : "월 " + Math.round(g._pm || 0).toLocaleString() + "만") + '</span>' +
+        '<button class="x" data-gdel="' + i + '" aria-label="삭제">×</button></div>';
+    }).join("") || '<p class="note" style="margin:0">아직 목표가 없어요. 아래에서 골라 추가하세요.</p>';
+  }
+  function refreshPm() { (S.goals || []).forEach(function (g, i) { var el = document.querySelector('[data-pm="' + i + '"]'); if (el) el.textContent = g.on === false ? "제외" : "월 " + Math.round(g._pm || 0).toLocaleString() + "만"; }); }
+  $("goals").addEventListener("input", function (e) { var t = e.target, i = t.getAttribute("data-g"); if (i == null) return; var k = t.getAttribute("data-k"); S.goals[i][k] = k === "name" ? t.value : n(t.value, 0); if (k !== "a") S.goals[i].auto = false; else S.goals[i].aEdited = true; update(); refreshPm(); });
+  $("goals").addEventListener("click", function (e) { var d = e.target.getAttribute("data-gdel"); if (d != null) { S.goals.splice(+d, 1); update(); drawGoals(); } });
+  $("goalAdd").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-gadd]"); if (!b) return; if (S.goals.length >= 12) return;
+    var t = b.getAttribute("data-gadd"), def = { "내 집 마련": [5, 20000], "자동차 교체": [3, 3000], "창업·사업 자금": [5, 5000] }[t] || [5, 1000];
+    S.goals.push({ name: t, y: def[0], a: def[1], on: true }); update(); drawGoals();
+  });
+  $("goalReset").addEventListener("click", function () { var keep = (S.goals || []).filter(function (g) { return !g.auto && !/교육자금|결혼·독립자금/.test(g.name); }); S.goals = autoGoals().concat(keep); update(); drawGoals(); });
+
+  /* ---------- 일반 입력 ---------- */
+  var binds = { iName: "name", iAge: "age", iSex: "sex", iRet: "ret", iLife: "life", iLiving: "living", iPension: "pension", iPAge: "pAge", iRate: "rate", iIncome: "income", iNow: "now" };
+  Object.keys(binds).forEach(function (id) {
+    var el = $(id), k = binds[id];
+    el.value = S[k];
+    el.addEventListener("input", function () { S[k] = (k === "name" || k === "sex") ? el.value : n(el.value, 0); update(); });
+    el.addEventListener("change", function () { S[k] = (k === "name" || k === "sex") ? el.value : n(el.value, 0); update(); });
+  });
+  document.querySelectorAll(".chips[data-for]").forEach(function (c) {
+    var id = c.getAttribute("data-for");
+    c.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; $(id).value = b.getAttribute("data-v"); $(id).dispatchEvent(new Event("input")); });
+  });
+  function livChips() {
+    var couple = S.fam.some(function (f) { return f.rel === "배우자"; });
+    var L = couple ? [["부부 최소", 217], ["부부 적정", 298], ["여유 있게", 400]] : [["개인 최소", 139], ["개인 적정", 198], ["여유 있게", 300]];
+    $("livChips").innerHTML = L.map(function (x) { return '<button class="chip' + (Math.round(S.living) === x[1] ? " on" : "") + '" data-v="' + x[1] + '">' + x[0] + ' ' + x[1] + '만원</button>'; }).join("");
+  }
+  $("livChips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; $("iLiving").value = b.getAttribute("data-v"); $("iLiving").dispatchEvent(new Event("input")); });
+
+  /* ---------- 타임라인 그리기 ---------- */
+  function road() {
+    var c = calc(), narrow = !FORCEW && window.innerWidth < 640, W = narrow ? 600 : 1000, x0 = narrow ? 52 : 60, x1 = W - (narrow ? 58 : 70), y = 165;
+    var mini = document.querySelector(".tl").classList.contains("mini");
+    $("road").setAttribute("viewBox", mini ? "0 30 " + W + " 280" : "0 0 " + W + " 350");
+    var from = DRAG ? DRAG.from : Math.max(0, Math.min(S.age, S.ret) - 2), to = DRAG ? DRAG.to : Math.max(S.life, S.ret + 1) + 3;
+    GEO = { x0: x0, x1: x1, from: from, to: to, W: W };
+    var X = function (a) { return x0 + (a - from) / (to - from) * (x1 - x0); };
+    var st = cur, g = [];
+    var showRet = st >= 1, showLife = st >= 2, showGoals = st >= 4;
+    g.push('<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12294F"/></marker>' +
+      '<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D35400"/></marker></defs>');
+    g.push('<line x1="20" y1="' + y + '" x2="' + (W - 22) + '" y2="' + y + '" stroke="#12294F" stroke-width="5" stroke-linecap="round" marker-end="url(#ar)"/>');
+    var ax = X(S.age), rx = X(S.ret), lx = X(S.life);
+    GEO.ax = ax; GEO.rx = rx; GEO.lx = lx;
+    // 기간 호
+    if (showRet && rx > ax) {
+      g.push('<path d="M' + (ax + 8) + ' ' + (y - 12) + ' Q ' + ((ax + rx) / 2) + ' ' + (y - 120) + ' ' + (rx - 8) + ' ' + (y - 12) + '" fill="none" stroke="#12294F" stroke-width="3"/>');
+      g.push('<text x="' + ((ax + rx) / 2) + '" y="' + (y - 78) + '" text-anchor="middle" font-size="25" font-weight="800" fill="#12294F">' + c.work + '년</text>');
+      g.push('<text x="' + ((ax + rx) / 2) + '" y="' + (y - 108) + '" text-anchor="middle" font-size="14" fill="#6E6E6E">돈을 버는 기간</text>');
+    }
+    if (showLife && lx > rx) {
+      g.push('<path d="M' + (rx + 8) + ' ' + (y - 12) + ' Q ' + ((rx + lx) / 2) + ' ' + (y - 120) + ' ' + (lx - 8) + ' ' + (y - 12) + '" fill="none" stroke="#D35400" stroke-width="3"/>');
+      g.push('<text x="' + ((rx + lx) / 2) + '" y="' + (y - 78) + '" text-anchor="middle" font-size="25" font-weight="800" fill="#D35400">' + c.rest + '년</text>');
+      g.push('<text x="' + ((rx + lx) / 2) + '" y="' + (y - 108) + '" text-anchor="middle" font-size="14" fill="#6E6E6E">일을 마친 뒤</text>');
+      if (cur < 5) g.push('<text x="' + ((rx + lx) / 2 + (narrow ? 34 : 52)) + '" y="' + (y - 72) + '" text-anchor="start" font-size="34" font-weight="800" fill="#D35400">?</text>');
+    }
+    // 인생 목표 표시 (선 위의 작은 마름모 + 번호, 이름은 아래 범례)
+    var leg = [];
+    if (showGoals) {
+      var lastX = -99, lift = 0, gnum = 0;
+      (S.goals || []).map(function (gg) { return gg; }).filter(function (gg) { return gg.on !== false && n(gg.y, 0) > 0 && S.age + n(gg.y, 0) <= to; })
+        .sort(function (p, q) { return n(p.y, 0) - n(q.y, 0); })
+        .forEach(function (gg) {
+          gnum++; var at = S.age + n(gg.y, 0), gx = X(at);
+          lift = (gx - lastX < 22) ? lift + 1 : 0; lastX = gx;
+          g.push('<rect x="' + (gx - 7) + '" y="' + (y - 7) + '" width="14" height="14" transform="rotate(45 ' + gx + ' ' + y + ')" fill="#C9A961" stroke="#fff" stroke-width="2"/>');
+          g.push('<circle cx="' + gx + '" cy="' + (y - 24 - lift * 22) + '" r="10" fill="#fff" stroke="#C9A961" stroke-width="2"/>');
+          g.push('<text x="' + gx + '" y="' + (y - 20 - lift * 22) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#8a6a1c">' + gnum + '</text>');
+          leg.push('<span><i>' + gnum + '</i>' + esc(gg.name) + ' <em>본인 ' + Math.round(at) + '세 · ' + man(n(gg.a, 0)) + '</em></span>');
+        });
+    }
+    $("goalLegend").innerHTML = leg.join(""); $("goalLegend").hidden = !leg.length;
+    // 점과 가족 나이
+    function point(x, a, label, color, big, drag) {
+      if (drag) {
+        g.push('<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + color + '" opacity=".18"/>');
+        g.push('<text x="' + x + '" y="' + (y - 22) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + color + '">◀ ▶</text>');
+      }
+      g.push('<circle cx="' + x + '" cy="' + y + '" r="' + (drag ? 12 : big ? 11 : 9) + '" fill="' + color + '" stroke="#fff" stroke-width="3"' + (drag ? ' class="drag"' : '') + '/>');
+      if (drag) g.push('<circle cx="' + x + '" cy="' + y + '" r="30" fill="transparent" class="drag" data-drag="' + drag + '"/>');
+      g.push('<text x="' + x + '" y="' + (y + 34) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + color + '">' + label + '</text>');
+    }
+    function ages(x, plus, color) {
+      var L = [{ t: (S.name || "본인"), a: S.age + plus }].concat(S.fam.map(function (f) { return { t: f.name || f.rel, a: n(f.age, 0) + plus }; }));
+      L.slice(0, 5).forEach(function (p, i) {
+        g.push('<text x="' + x + '" y="' + (y + 56 + i * 19) + '" text-anchor="middle" font-size="15" fill="' + (i ? "#4a4f58" : color) + '" font-weight="' + (i ? 500 : 800) + '">' + esc(p.t) + ' ' + Math.round(p.a) + '세</text>');
+      });
+    }
+    point(ax, S.age, "지금", "#12294F", true); ages(ax, 0, "#12294F");
+    if (showRet) { point(rx, S.ret, "일을 마칠 때", "#C9A961", false, cur >= 1 ? "ret" : ""); ages(rx, S.ret - S.age, "#9a7a2c"); }
+    if (showLife) {
+      point(lx, S.life, "기대수명", "#D35400", false, cur >= 2 ? "life" : "");
+      g.push('<text x="' + lx + '" y="' + (y + 56) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#D35400">' + S.life + '세</text>');
+      if (cur >= 3) {
+        var cy2 = y + 98, mid = (ax + rx) / 2, dragging = DRAG && DRAG.key === "living", landed = S.moved && !dragging && rx > ax;
+        var lv = Math.round(S.living);
+        // 원래 자리 (기대수명 아래) : 옮긴 뒤에는 흐린 점선 원으로 남김
+        if (landed || dragging) {
+          g.push('<circle cx="' + lx + '" cy="' + cy2 + '" r="40" fill="#fff" stroke="#E8A87C" stroke-width="2" stroke-dasharray="5 5"/>');
+          g.push('<text x="' + lx + '" y="' + (cy2 - 5) + '" text-anchor="middle" font-size="12.5" fill="#E8A87C">한 달</text>');
+          g.push('<text x="' + lx + '" y="' + (cy2 + 15) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#E8A87C">' + lv + '만</text>');
+        } else {
+          g.push('<circle cx="' + lx + '" cy="' + cy2 + '" r="40" fill="#FFF3EA" stroke="#D35400" stroke-width="2.5"/>');
+          g.push('<text x="' + lx + '" y="' + (cy2 - 5) + '" text-anchor="middle" font-size="12.5" fill="#D35400">한 달</text>');
+          g.push('<text x="' + lx + '" y="' + (cy2 + 15) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#D35400">' + lv + '만</text>');
+          if (cur >= 4) g.push('<text x="' + (lx - 50) + '" y="' + (cy2 + 6) + '" text-anchor="end" font-size="13" font-weight="700" fill="#D35400">◀ 끌어서 옮겨 보세요</text>');
+        }
+        // ▲▼ : 생활비 10만원씩
+        g.push('<text x="' + (lx + 54) + '" y="' + (cy2 - 8) + '" text-anchor="middle" font-size="16" fill="#D35400">▲</text>');
+        g.push('<text x="' + (lx + 54) + '" y="' + (cy2 + 22) + '" text-anchor="middle" font-size="16" fill="#D35400">▼</text>');
+        g.push('<rect x="' + (lx + 40) + '" y="' + (cy2 - 28) + '" width="30" height="26" fill="transparent" class="tap" data-step="10"/>');
+        g.push('<rect x="' + (lx + 40) + '" y="' + (cy2 + 2) + '" width="30" height="26" fill="transparent" class="tap" data-step="-10"/>');
+        if (landed) {
+          // 은퇴 후 생활비 → 일하는 기간으로 가져온 모습
+          var mx = (lx + mid) / 2;
+          g.push('<path d="M' + (lx - 42) + ' ' + (cy2 + 22) + ' Q ' + mx + ' ' + (cy2 + 86) + ' ' + (mid + 46) + ' ' + (cy2 + 22) + '" fill="none" stroke="#D35400" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar2)"/>');
+          if (!mini) g.push('<rect x="' + (mx - (narrow ? 104 : 118)) + '" y="' + (cy2 + 44) + '" width="' + (narrow ? 208 : 236) + '" height="28" rx="14" fill="#FFF3EA" stroke="#F3C9A8"/>');
+          if (!mini) g.push('<text x="' + mx + '" y="' + (cy2 + 63) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#D35400">일하는 지금, 함께 준비해요</text>');
+          g.push('<circle cx="' + mid + '" cy="' + cy2 + '" r="44" fill="#12294F" stroke="#C9A961" stroke-width="3"/>');
+          g.push('<text x="' + mid + '" y="' + (cy2 - 9) + '" text-anchor="middle" font-size="12" fill="#C9D3E6">매달 준비</text>');
+          g.push('<text x="' + mid + '" y="' + (cy2 + 13) + '" text-anchor="middle" font-size="19" font-weight="800" fill="#C9A961">' + Math.round(c.pmt).toLocaleString() + '만</text>');
+          g.push('<text x="' + mid + '" y="' + (cy2 + 30) + '" text-anchor="middle" font-size="11" fill="#C9D3E6">' + c.work + '년 동안</text>');
+        }
+        if (dragging) {
+          g.push('<circle cx="' + DRAG.cx + '" cy="' + cy2 + '" r="40" fill="#FFF3EA" stroke="#D35400" stroke-width="2.5" opacity=".95"/>');
+          g.push('<text x="' + DRAG.cx + '" y="' + (cy2 - 5) + '" text-anchor="middle" font-size="12.5" fill="#D35400">한 달</text>');
+          g.push('<text x="' + DRAG.cx + '" y="' + (cy2 + 15) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#D35400">' + lv + '만</text>');
+          if (DRAG.cx < rx) g.push('<rect x="' + ax + '" y="' + (y - 4) + '" width="' + (rx - ax) + '" height="8" rx="4" fill="#C9A961" opacity=".6"/>');
+        }
+        // 잡는 곳
+        var hx = dragging ? DRAG.cx : landed ? mid : lx;
+        g.push('<circle cx="' + hx + '" cy="' + cy2 + '" r="44" fill="transparent" class="dragv" data-drag="living"/>');
+      }
+    }
+    $("road").innerHTML = g.join("");
+    $("tlTitle").textContent = (S.name ? S.name + "님 가족" : "우리 가족") + "의 인생 한 줄";
+    $("tlSub").textContent = S.moved ? "은퇴 후 " + c.rest + "년의 생활비를, 일하는 " + c.work + "년 동안 준비합니다" : "질문에 답하면 선이 채워집니다";
+  }
+
+  /* ---------- 숫자 갱신 ---------- */
+  /* 자동으로 만든 자녀 목표(교육·결혼)는 가족 나이가 바뀌면 시점을 다시 맞춤 */
+  var famSig = null;
+  function syncAutoGoals() {
+    var sig = S.fam.map(function (f) { return f.rel + ":" + f.name + ":" + f.age; }).join("|");
+    if (!S.goals || sig === famSig) return; famSig = sig;
+    var fresh = autoGoals(), names = {}; fresh.forEach(function (f) { names[f.name] = 1; });
+    var old = {}; S.goals.forEach(function (g) { if (g.auto || names[g.name]) old[g.name] = g; });
+    fresh.forEach(function (f) { var o = old[f.name]; if (o) { if (o.aEdited || o.auto === false) { f.a = o.a; f.aEdited = true; } f.on = o.on; } });
+    S.goals = fresh.concat(S.goals.filter(function (g) { return !g.auto && !names[g.name]; }));
+    drawGoals();
+  }
+  function update() {
+    syncAutoGoals();
+    var c = calc();
+    $("oWork").textContent = c.work + "년";
+    $("oWork2").textContent = "월급을 받는 횟수 약 " + (c.work * 12).toLocaleString() + "번";
+    $("oRest").textContent = c.rest + "년";
+    var male = S.sex !== "f", left = male ? 23.7 : 28.4;
+    $("dLeft").innerHTML = (60 + left).toFixed(1) + "<em>세</em>";
+    $("dLeft2").textContent = "60세 " + (male ? "남성" : "여성") + "이 기대할 수 있는 나이";
+    $("oNeed").textContent = man(c.need);
+    $("oNeed2").textContent = "월 " + Math.round(S.living).toLocaleString() + "만원 × 12개월 × " + c.rest + "년";
+    $("oGap").textContent = "월 " + Math.round(c.gapM).toLocaleString() + "만원";
+    $("oGap2").textContent = "합계 " + man(c.gap) + (c.noPen > 0 ? " · " + S.ret + "~" + (S.ret + c.noPen) + "세 " + c.noPen + "년은 연금 없이 월 " + Math.round(S.living) + "만원 전부" : " (" + c.rest + "년)");
+    $("oSave").textContent = c.work > 0 ? "월 " + Math.round(c.pmt).toLocaleString() + "만원" : "—";
+    $("oSave2").textContent = c.work > 0 ? "연 " + S.rate + "%로 " + c.work + "년 동안 모을 때" : "경제활동 나이를 확인해 주세요";
+    (function(){ var el=$("oSep"); if(!el) return; if(!(c.work>0)||c.pmt<=0){ el.style.display="none"; return; } el.style.display="";
+      var pm=Math.round(c.pmt), lv=Math.round(n(S.now,0)||n(S.living,0)), inc=n(S.income,0), r=inc>0?Math.round(pm/inc*100):0;
+      el.innerHTML="💡 지금 생활비 <b>"+lv.toLocaleString()+"만원은 그대로 쓰면서</b>, 매달 <b>"+pm.toLocaleString()+"만원을 노후 통장에 따로</b> 모아야 해요."+(inc>0?" 월 소득 "+inc.toLocaleString()+"만원의 <b>"+r+"%</b>예요.":"")+"<small>※ "+(c.goalM>0?"인생 목표(교육비·결혼자금 등)까지 더하면 매달 "+Math.round(c.pmt+c.goalM).toLocaleString()+"만원이에요. ":"아이 교육비·집 마련 돈은 별도예요. ")+"물가가 오르면 더 필요해요.</small>"; })();
+    $("oGoal").textContent = "월 " + Math.round(c.goalM).toLocaleString() + "만원";
+    $("oGoal2").textContent = "목표 합계 " + man(c.goalSum) + " · 연 " + S.rate + "%로 시점까지 나눠 모을 때"
+    if (c.usedB > 0) $("oGoal2").textContent += " · 모아 둔 " + Math.round(c.usedB).toLocaleString() + "만원은 가까운 목표부터 먼저 반영";
+    (function () {   // 목표를 이루면 매달 준비액이 단계적으로 줄어드는 모습
+      var el = $("oGoalStep"); if (!el) return;
+      var G = (S.goals || []).filter(function (g) { return g.on !== false && n(g.y, 0) > 0 && (g._pm || 0) > 0.5; }).sort(function (p, q) { return n(p.y, 0) - n(q.y, 0); });
+      if (G.length < 2) { el.style.display = "none"; return; }
+      var left = G.reduce(function (s, g) { return s + g._pm; }, 0), parts = [], i = 0;
+      while (i < G.length) { var y = n(G[i].y, 0); while (i < G.length && n(G[i].y, 0) === y) { left -= G[i]._pm; i++; } parts.push(y + "년 뒤 " + (left > 0.5 ? "월 " + Math.round(left) + "만원" : "끝")); }
+      el.style.display = "";
+      el.innerHTML = "💡 목표를 하나씩 이루면 매달 준비할 돈은 <b>단계적으로 줄어들어요.</b><small>지금 월 " + Math.round(c.goalM) + "만원 → " + parts.join(" → ") + "</small>";
+    })();
+    $("oTotal").textContent = "월 " + Math.round(c.pmt + c.goalM).toLocaleString() + "만원";
+    $("oTotal2").textContent = "노후 월 " + Math.round(c.pmt) + "만 + 인생 목표 월 " + Math.round(c.goalM) + "만";
+    refreshPm();
+    // 소득 대비 · 지금 준비하고 있는 것
+    var inc = Math.max(1, S.income), need2 = c.retM + c.addM, sr = need2 / inc * 100, ir = c.ins / inc * 100;
+    $("prepRes").innerHTML =
+      '<div class="bx"><span>노후용으로 이미 준비 중</span><b>월 ' + Math.round(c.retM).toLocaleString() + '만원</b><small>모은 돈 ' + man(c.retB) + ' → ' + S.ret + '세에 약 ' + man(c.fvB) + '</small></div>' +
+      '<div class="bx nv"><span>앞으로 더 준비할 금액</span><b>월 ' + Math.round(c.addM).toLocaleString() + '만원</b><small>' + (c.addM <= 0 ? "지금 준비로 충분해요" : "필요한 월 " + Math.round(c.pmt2) + "만원 중 부족한 금액") + '</small></div>';
+    $("mSave").textContent = "지금 " + Math.round(c.retM) + "만원 / 필요 " + Math.round(c.pmt2) + "만원";
+    var scale = Math.max(c.pmt2, c.retM, 1) * 1.15;
+    $("bSave").style.width = Math.min(100, c.retM / scale * 100) + "%";
+    $("zSave").style.left = "0%"; $("zSave").style.width = Math.min(100, c.pmt2 / scale * 100) + "%";
+    $("nSave").textContent = (c.addM <= 0 ? "노후용으로 넣고 있는 돈이 필요한 금액(점선)을 넘어요. " : "점선까지 채우려면 매달 " + Math.round(c.addM) + "만원을 더 준비해야 해요. ") +
+      "노후 준비 전체(월 " + Math.round(need2) + "만원)는 소득의 " + sr.toFixed(0) + "%로, 평균 가구가 남기는 비율 29.6%" + (sr <= 29.6 ? " 안이에요." : "보다 커요. 은퇴 나이·생활비를 함께 조정해 보세요.") +
+      (c.saveM > c.retM ? " (노후용이 아닌 저축·투자 월 " + Math.round(c.saveM - c.retM) + "만원은 계산에서 뺐어요.)" : "");
+    var gscale = Math.max(c.goalM, c.otherM, 1) * 1.15;
+    $("mGoal").textContent = "지금 " + Math.round(c.otherM) + "만원 / 필요 " + Math.round(c.goalM) + "만원";
+    $("bGoal").style.width = Math.min(100, c.otherM / gscale * 100) + "%"; $("zGoal").style.left = "0%"; $("zGoal").style.width = Math.min(100, c.goalM / gscale * 100) + "%";
+    $("nGoal").textContent = c.goalM <= 0 ? "인생 목표가 없어요." : c.goalAdd <= 0 ? "노후용이 아닌 저축·투자로 인생 목표를 준비할 수 있어요." : "노후용이 아닌 저축·투자(월 " + Math.round(c.otherM) + "만원)에 더해 매달 " + Math.round(c.goalAdd) + "만원이 더 필요해요.";
+    // 보험료 막대 : 소득의 0~30%를 막대 전체로 봄
+    var SC = 40, irP = c.insP / inc * 100, irS = c.insA / inc * 100, irA = c.ins / inc * 100;   // irA : 전체(순수보장 + 환급형)
+    var wP = Math.min(100, irP / SC * 100), wS = Math.max(0, Math.min(100 - wP, irS / SC * 100));
+    $("bIns").style.width = wP + "%";
+    $("bInsP2").style.width = wP + "%"; $("bInsP2").style.borderRadius = wS > 0 ? "999px 0 0 999px" : "999px";
+    $("bInsA").style.left = wP + "%"; $("bInsA").style.width = wS + "%"; $("bInsA").style.borderRadius = wP > 0 ? "0 999px 999px 0" : "999px";
+    $("zIns").style.left = (5 / SC * 100) + "%"; $("zIns").style.width = (5 / SC * 100) + "%";
+    $("mk30").style.left = (30 / SC * 100) + "%"; $("mk30l").style.left = (30 / SC * 100) + "%";
+    $("mIns").textContent = c.insP > 0 ? "월 " + Math.round(c.insP) + "만원 · 소득의 " + irP.toFixed(1) + "%" : "적정 월 " + Math.round(inc * 0.05) + "~" + Math.round(inc * 0.10) + "만원";
+    $("mInsT").textContent = c.ins > 0 ? "월 " + Math.round(c.ins) + "만원 · 소득의 " + irA.toFixed(1) + "%" : "적정 월 " + Math.round(inc * 0.30) + "만원 이내";
+    $("mInsP").textContent = "월 " + Math.round(c.insP) + "만 (" + irP.toFixed(1) + "%)";
+    $("mInsA").textContent = "월 " + Math.round(c.insA) + "만 (" + irS.toFixed(1) + "%)";
+    $("nIns").textContent = (c.insP <= 0 ? "실손·자동차보험처럼 돌려받는 돈이 없는 보험은 소득의 5~10%(점선)가 적정해요." :
+      irP > 10 ? "적정 범위(5~10%)보다 높아요. 중복된 보장이나 과한 특약이 없는지 점검해 보세요." : irP < 5 ? "적정 범위(5~10%)보다 낮아요. 실손·진단비 등 꼭 필요한 보장이 빠지지 않았는지 확인해 보세요." : "적정 범위(5~10%) 안에 있어요.");
+    $("nInsA").textContent = (c.ins <= 0 ? "순수보장형과 환급형을 합친 보장성 보험료는 소득의 30% 이내(점선)가 적정해요." :
+      irA > 30 ? "적정 범위(30% 이내)보다 높아요. 납입이 부담되지 않는지, 중도 해지 위험을 점검해 보세요." : "적정 범위(30% 이내) 안에 있어요.") +
+      (c.insA > 0 ? " 환급형을 '노후용'에 체크하면 노후 준비에도 반영돼요." : "");
+    if ($("pRet")) $("pRet").textContent = S.ret;
+    // 소득 − 생활비 = 저축·준비 가능 금액 (모자라면 −)
+    (function () {
+      var av = Math.round(n(S.income, 0) - n(S.now, 0)), put = Math.round(c.insP + c.saveM - c.compM), left = av - put;
+      var el = $("oAvail"); el.textContent = (left > 0 ? "+" : left < 0 ? "−" : "") + Math.abs(left).toLocaleString() + "만원"; el.classList.toggle("neg", left < 0);
+      $("oAvail2").innerHTML = '소득 ' + Math.round(n(S.income, 0)).toLocaleString() + ' − 생활비 ' + Math.round(n(S.now, 0)).toLocaleString() + ' = 여력 <b' + (av < 0 ? ' class="neg"' : '') + '>' + (av < 0 ? '−' : '') + Math.abs(av).toLocaleString() + '만원</b> → 보험·저축·투자로 매달 넣는 돈 ' + put.toLocaleString() + '만원을 빼면 ' +
+        (left >= 0 ? '<b>월 ' + left.toLocaleString() + '만원이 남아요.</b> 이 돈으로 더 준비할 수 있어요.' : '<b class="neg">월 ' + Math.abs(left).toLocaleString() + '만원이 모자라요.</b> ' + (av < 0 ? '생활비부터 점검해야 해요.' : '넣는 돈이 생활비에 이미 포함됐는지 확인해 보세요.'));
+    })();
+    // 요약
+    var who = S.name ? S.name + "님 가족" : "우리 가족";
+    $("sTitle").textContent = who + "의 라이프 로드맵";
+    $("sumBox").innerHTML =
+      '<div class="bx nv"><span>돈을 버는 기간</span><b>' + S.age + '세 → ' + S.ret + '세 · ' + c.work + '년</b></div>' +
+      '<div class="bx or"><span>일을 마친 뒤</span><b>' + S.ret + '세 → ' + S.life + '세 · ' + c.rest + '년</b></div>' +
+      '<div class="bx"><span>은퇴 후 필요한 생활비</span><b>' + man(c.need) + '</b><small>월 ' + Math.round(S.living) + '만원 기준</small></div>' +
+      '<div class="bx"><span>연금으로 채우지 못하는 금액</span><b>' + man(c.gap) + '</b><small>공적연금 월 ' + Math.round(S.pension) + '만원 · ' + Math.max(S.ret, n(S.pAge, 65)) + '세부터 반영' + (c.noPen > 0 ? ' (소득 공백 ' + c.noPen + '년)' : '') + '</small></div>' +
+      '<div class="bx"><span>노후용으로 이미 준비 중</span><b>월 ' + Math.round(c.retM).toLocaleString() + '만원</b><small>모은 돈 ' + man(c.retB) + ' 반영</small></div>' +
+      '<div class="bx"><span>보장성 보험료</span><b>월 ' + Math.round(c.ins).toLocaleString() + '만원</b><small>소득의 ' + (S.income > 0 ? ir.toFixed(1) : '-') + '%' + ' · 순수보장 ' + Math.round(c.insP) + '만(적정 5~10%) + 환급형 ' + Math.round(c.insA) + '만 · 전체 적정 30% 이내</small></div>' +
+      '<div class="bx"><span>인생 목표 (교육·결혼·주거 등)</span><b>' + man(c.goalSum) + '</b><small>매달 ' + Math.round(c.goalM) + '만원 · 저축·투자로 ' + Math.round(c.otherM) + '만원 준비 중' + (c.usedB > 0 ? ' · 모은 돈 ' + Math.round(c.usedB).toLocaleString() + '만원 반영' : '') + '</small></div>' +
+      '<div class="bx"><span>노후만, 더 준비할 금액</span><b>월 ' + Math.round(c.addM).toLocaleString() + '만원</b><small>필요한 월 ' + Math.round(c.pmt2) + '만원 − 지금 준비 ' + Math.round(c.retM) + '만원 · 연 ' + S.rate + '% · ' + c.work + '년</small></div>' +
+      '<div class="bx nv" style="grid-column:1/-1"><span>앞으로 매달 더 준비할 금액 (노후 + 인생 목표)</span><b>월 ' + Math.round(c.addM + c.goalAdd).toLocaleString() + '만원</b><small>노후 ' + Math.round(c.addM) + '만원(필요 ' + Math.round(c.pmt2) + '만 − 지금 준비 ' + Math.round(c.retM) + '만) + 인생 목표 ' + Math.round(c.goalAdd) + '만원 · 목표를 하나씩 이루면 목표 몫은 단계적으로 줄어들어요</small></div>';
+    var lvNow = n(S.now, 0), famM = lvNow * 0.7, covFam = famM * 12 * c.work, sickM = lvNow * 0.5, covSick = sickM * 12 * 5;
+    var gh = 0, ge = 0, go2 = 0;
+    (S.goals || []).forEach(function (g) { if (g.on === false) return; var a = n(g.a, 0); if (/교육|결혼|독립|학자금/.test(g.name)) ge += a; else if (/주택|집|대출/.test(g.name)) gh += a; else go2 += a; });
+    var rows = [
+      ["① 가족 생활비", "주 소득자 유고 시 지금 생활비의 70%(월 " + Math.round(famM) + "만) × 은퇴까지 " + c.work + "년", '<span class="tg ins">보험</span>', covFam],
+      ["② 주거 자금", gh ? "내 집 마련 목표" : "목표 없음", '<span class="tg sav">저축</span>', gh],
+      ["③ 자녀 교육·결혼", ge ? "교육·결혼·독립 목표" : "목표 없음", '<span class="tg sav">저축</span>', ge],
+      ["④ 노후 자금", "월 " + Math.round(S.living) + "만 × " + c.rest + "년 − 공적연금" + (c.noPen > 0 ? " (연금은 " + (S.ret + c.noPen) + "세부터, 그 전 " + c.noPen + "년은 생활비 전부)" : ""), '<span class="tg pen">연금</span>', c.gap],
+      ["⑤ 치료비", "중대질병 치료 5년간 생활비의 50% (월 " + Math.round(sickM) + "만 × 5년)", '<span class="tg ins">보험</span>', covSick],
+      ["⑥ 긴급 예비자금", "지금 생활비 " + Math.round(lvNow) + "만 × 6개월", '<span class="tg sav">따로 보관</span>', lvNow * 6]
+    ];
+    if (go2) rows.push(["기타 목표", "창업·자동차 등 고객이 더한 목표", '<span class="tg sav">저축</span>', go2]);
+    $("fiveTbl").innerHTML = '<tr><th>구분</th><th class="cr">기준</th><th>준비 방법</th><th class="r">필요 금액</th></tr>' +
+      rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b><small class="mb">' + esc(r[1]) + '</small></td><td class="cr">' + esc(r[1]) + '</td><td>' + r[2] + '</td><td class="r">' + (r[3] ? man(r[3]) : "—") + '</td></tr>'; }).join("");
+    var pi = function (t, amt, items, say) { return '<div class="pi"><b class="t">' + t + '</b>' + (amt ? '<span class="amt">' + amt + '</span>' : '') + '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' + (say ? '<div class="say">💬 "' + say + '"</div>' : '') + '</div>'; };
+    $("fpProp").innerHTML = '<h4>FP 제안 포인트</h4><div>표의 <b>보험·연금</b> 칸이 설계사가 제안할 영역이에요. 아래 순서대로 이야기하세요.</div>' +
+      pi("1순위 · 사망보장 (① 가족 생활비)", man(covFam), [
+        "먼저 확인: 지금 보험에서 사망보험금이 얼마 나오는지 → 부족한 만큼이 제안 금액",
+        "<b>정기보험</b>: 정한 기간(예: 막내 독립·은퇴 때까지)만 보장, 보험료가 저렴해 큰 금액에 적합",
+        "<b>종신보험</b>: 평생 보장, 보험료가 비싸 장례·상속 재원 등 일부만"],
+        "이 " + man(covFam) + "은 저축으로는 하루아침에 만들 수 없어요. 보험만 할 수 있는 일이에요.") +
+      pi("1순위 · 질병보장 (⑤ 치료비)", man(covSick), [
+        "<b>진단비</b>: 중대질병 치료 5년 동안 생활비의 50%(월 " + Math.round(sickM) + "만)를 기준으로 준비",
+        "<b>3대 진단비</b>(암·뇌혈관·심장): 진단 즉시 목돈 지급 → 치료비 + 일 못 하는 기간의 생활비",
+        "<b>실손보험</b>: 실제 쓴 병원비를 돌려받는 보험, 가입 여부부터 확인",
+        "현재 보장성 보험료 월 " + Math.round(c.ins) + "만원 (소득의 " + (n(S.income, 0) ? (c.ins / n(S.income, 0) * 100).toFixed(1) : "—") + "%) · 순수보장형 월 " + Math.round(c.insP) + "만(적정 소득의 5~10%) + 환급형 월 " + Math.round(c.insA) + "만 · 전체 보장성 보험료는 소득의 30% 이내"],
+        "치료비보다 무서운 건 치료하는 동안 끊기는 월급이에요.") +
+      pi("2순위 · 연금 (④ 노후 자금)", c.addM > 0 ? "월 " + Math.round(c.addM) + "만 더" : "", [
+        "<b>연금저축·IRP</b>: 낸 돈에 세액공제 (소득세법 제59조의3) — 연금저축 연 600만, IRP 합산 연 900만 한도, 공제율 13.2~16.5%",
+        "<b>비과세 연금보험</b>: 월 적립식 5년 이상 납입·10년 이상 유지·월 150만 이하면 이자 비과세 (소득세법 제16조, 시행령 제25조)",
+        "부족액을 세액공제형과 비과세형으로 나눠 제안"],
+        "매달 " + Math.round(c.addM) + "만원 중 일부는 세금을 돌려받는 연금으로, 나머지는 세금 없는 연금으로 나누면 혜택을 둘 다 받으세요.") +
+      pi("3순위 · 목표 저축 (②③)", c.goalAdd > 0 ? "월 " + Math.round(c.goalAdd) + "만 더" : "", [
+        "교육자금처럼 10년 이상 뒤에 쓸 돈은 저축보험·변액보험도 가능하지만, 적금·펀드와 <b>비교해서</b> 보여 주기",
+        "목표 시기와 금액을 먼저 조정 (집 마련을 늦추거나 대출 병행 등)"]) +
+      pi("보험으로 제안하지 않는 것", "", [
+        "<b>내 집 마련</b> → 주택청약·적금·대출 계획",
+        "<b>긴급 예비자금 " + man(lvNow * 6) + "</b> → 언제든 꺼낼 수 있는 통장(CMA 등)"],
+        "이건 보험이 아니라 통장으로 준비하세요.") +
+      '<div class="lw">※ 금융소비자보호법 제17조(적합성 원칙): 고객의 소득·재산·목적을 확인한 뒤 맞는 상품만 권유할 수 있어요. 세제 한도·비과세 요건은 제안 전 최신 개정 여부를 확인하세요.</div>';
+    livChips(); road(); save();
+  }
+
+
+  /* ---------- 선 위의 점을 끌어서 움직이기 ---------- */
+  var GEO = null, svg = $("road");
+  function ageAt(clientX) {
+    var pt = svg.createSVGPoint(); pt.x = clientX; pt.y = 0;
+    var m = svg.getScreenCTM(); if (!m) return null;
+    var x = pt.matrixTransform(m.inverse()).x;
+    return GEO.from + (x - GEO.x0) / (GEO.x1 - GEO.x0) * (GEO.to - GEO.from);
+  }
+  function svgX(clientX) { var pt = svg.createSVGPoint(); pt.x = clientX; pt.y = 0; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()).x : 0; }
+  function svgY(clientY) { var pt = svg.createSVGPoint(); pt.x = 0; pt.y = clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()).y : 0; }
+  function setLiving(v) { v = Math.max(50, Math.min(1500, Math.round(v / 10) * 10)); if (v === S.living) return; S.living = v; $("iLiving").value = v; update(); }
+  svg.addEventListener("pointerdown", function (e) {
+    var st = e.target.getAttribute && e.target.getAttribute("data-step");
+    if (st) { e.preventDefault(); setLiving(S.living + n(st, 0)); return; }
+    var k = e.target.getAttribute && e.target.getAttribute("data-drag"); if (!k || !GEO) return;
+    e.preventDefault();
+    var sx = svgX(e.clientX);
+    DRAG = { key: k, from: GEO.from, to: GEO.to, id: e.pointerId, cx: sx, x0: sx };
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!DRAG) return;
+    var a = ageAt(e.clientX); if (a == null) return; a = Math.round(a);
+    if (DRAG.key === "living") { DRAG.cx = Math.max(GEO.x0 - 30, Math.min(GEO.W - 30, svgX(e.clientX))); road(); return; }
+    if (DRAG.key === "ret") { a = Math.max(S.age + 1, Math.min(a, Math.min(85, S.life - 1))); if (a !== S.ret) { S.ret = a; $("iRet").value = a; update(); } }
+    else { a = Math.max(S.ret + 1, Math.min(a, Math.min(110, Math.floor(DRAG.to) - 1))); if (a !== S.life) { S.life = a; $("iLife").value = a; update(); } }
+  });
+  function endDrag() {
+    if (!DRAG) return;
+    if (DRAG.key === "living") {
+      if (Math.abs(DRAG.cx - DRAG.x0) < 6) S.moved = !S.moved;           // 그냥 누르면 옮기기 / 되돌리기
+      else S.moved = DRAG.cx < GEO.rx;                                   // 일하는 기간 안에 놓으면 옮김
+    }
+    DRAG = null; update();
+  }
+  svg.addEventListener("pointerup", endDrag); svg.addEventListener("pointercancel", endDrag);
+
+  /* ---------- 단계 이동 ---------- */
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i)); S.step = cur;
+    steps.forEach(function (s, k) { s.classList.toggle("on", k === cur); });
+    $("prog").innerHTML = steps.map(function (s, k) { return '<button class="' + (k === cur ? "on" : k < cur ? "done" : "") + '" data-k="' + k + '">' + (k + 1) + '. ' + s.getAttribute("data-t") + '</button>'; }).join("");
+    $("prev").style.visibility = cur ? "visible" : "hidden";
+    $("next").style.display = cur === steps.length - 1 ? "none" : "";
+    $("next").textContent = cur === steps.length - 2 ? "한눈에 보기 →" : "다음 →";
+    update();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("prog").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(+b.getAttribute("data-k")); });
+  $("prev").addEventListener("click", function () { go(cur - 1); });
+  $("next").addEventListener("click", function () { go(cur + 1); });
+  $("reset").addEventListener("click", function () { if (!confirm("입력한 내용을 지우고 새 상담을 시작할까요?")) return; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+  if (DEMO) { var g2 = $("goStage2"); g2.textContent = "구독하고 내 고객으로 상담하기 →"; g2.addEventListener("click", function (e) { e.stopImmediatePropagation(); location.href = "../index.html#practice"; }, true); }
+  $("goStage2").addEventListener("click", function () {
+    try { localStorage.setItem("kfp_stage1_to_2", JSON.stringify({ from: "roadmap", at: Date.now(), data: S, calc: calc() })); } catch (e) {}
+    var code = "KFP1:" + btoa(unescape(encodeURIComponent(JSON.stringify({ from: "roadmap", at: Date.now(), data: S }))));
+    var done = function () { alert("1단계 결과를 2단계로 넘길 준비가 됐어요.\n\n같은 홈페이지에서는 2단계 앱을 열면 자동으로 불러옵니다.\n다른 화면이라면 2단계의 [1단계 불러오기]에 붙여 넣으세요. (결과 코드가 복사됐어요)"); };
+    try { navigator.clipboard.writeText(code).then(done, function () { prompt("아래 코드를 복사해 2단계 [1단계 불러오기]에 붙여 넣으세요.", code); }); } catch (e) { prompt("아래 코드를 복사해 2단계 [1단계 불러오기]에 붙여 넣으세요.", code); }
+  });
+  window.addEventListener("resize", function () { clearTimeout(window.__rt); window.__rt = setTimeout(road, 150); });
+  $("fpSw").addEventListener("change", function () { document.body.classList.toggle("fpon", this.checked); });
+
+  /* ---------- 단계별 인쇄 : 한 단계 = A4 한 장 ---------- */
+  function printSteps(list) {
+    var pp = $("pp"); if (!pp) { pp = document.createElement("div"); pp.id = "pp"; document.body.appendChild(pp); }
+    pp.className = document.body.classList.contains("fpon") ? "withfp" : "";
+    var keep = cur, tl = document.querySelector(".tl"), wasMini = tl.classList.contains("mini");
+    tl.classList.remove("mini"); FORCEW = true;
+    var who = S.name ? S.name + "님 가족" : "우리 가족", html = [];
+    function introPage() {
+      cur = 2; road();
+      var c = calc(), svgH = $("road").innerHTML.replace(/id="ar(2?)"/g, 'id="ar$1pi"').replace(/url\(#ar(2?)\)/g, 'url(#ar$1pi)');
+      var q = function (k) { var h = steps[k].querySelector(".bub h2"); return h ? esc(h.textContent) : ""; };
+      var famL = S.fam.map(function (f) { return '<li>' + esc(f.name || f.rel) + (f.name ? ' (' + esc(f.rel) + ')' : '') + ' ' + Math.round(n(f.age, 0)) + '세</li>'; }).join("");
+      var extra = [1, 2].map(function (k) { var d = steps[k].querySelector(".data"); return d ? d.outerHTML : ""; }).join("") +
+        [0, 1, 2].map(function (k) { var f = steps[k].querySelector(".fp"); return f ? f.outerHTML : ""; }).join("");
+      return '<div class="ppage"><div class="pin">' +
+        '<div class="phd"><b>라이프 로드맵 상담</b><span>K-재무설계연구소 · 1단계</span><em>1~3 / ' + steps.length + ' · 인생 한 줄 그리기</em></div>' +
+        '<div class="ptl"><div class="ptl-h">' + esc(who) + '의 인생 한 줄</div><svg class="psvg" viewBox="0 0 1000 350">' + svgH + '</svg></div>' +
+        '<div class="p3">' +
+          '<div class="p3c"><h4><i>1</i>지금 나는</h4><p class="q">' + q(0) + '</p><div class="v">' + esc(S.name || "본인") + ' ' + S.age + '세</div><div class="s">' + (S.sex === "f" ? "여성" : "남성") + ' · 가족 ' + (S.fam.length + 1) + '명</div>' + (famL ? '<ul>' + famL + '</ul>' : '') + '</div>' +
+          '<div class="p3c"><h4><i>2</i>일하는 기간</h4><p class="q">' + q(1) + '</p><div class="v gd">' + S.ret + '세까지</div><div class="s">돈을 벌 수 있는 기간 <b>' + c.work + '년</b><br>월급을 받는 횟수 약 ' + (c.work * 12).toLocaleString() + '번</div></div>' +
+          '<div class="p3c"><h4><i>3</i>남은 인생</h4><p class="q">' + q(2) + '</p><div class="v or">' + S.life + '세까지</div><div class="s">일을 마친 뒤 살아갈 기간 <b>' + c.rest + '년</b><br>이 기간의 생활비는 어디서 올까요?</div></div>' +
+        '</div>' +
+        '<div class="p3d">' + extra.replace(/ id="[^"]*"/g, "") + '</div>' +
+        '<div class="pft">' + (window.KFP_WHO ? esc(window.KFP_WHO) + ' 전용 · ' : '') + 'ⓒ 2026 ㈜ K-재무설계연구소 · 무단 복제·배포 금지</div></div></div>';
+    }
+    list.forEach(function (k) {
+      if (k === "intro") { html.push(introPage()); return; }
+      cur = k; road();
+      var svgH = $("road").innerHTML.replace(/id="ar(2?)"/g, 'id="ar$1p' + k + '"').replace(/url\(#ar(2?)\)/g, 'url(#ar$1p' + k + ')');
+      var leg = $("goalLegend").hidden ? "" : '<div class="legend">' + $("goalLegend").innerHTML + '</div>';
+      var st = steps[k];
+      st.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (el.tagName === "SELECT") [].forEach.call(el.options, function (o) { if (o.selected) o.setAttribute("selected", ""); else o.removeAttribute("selected"); });
+        else if (el.type === "checkbox") { if (el.checked) el.setAttribute("checked", ""); else el.removeAttribute("checked"); }
+        else el.setAttribute("value", el.value);
+      });
+      var cl = st.cloneNode(true); cl.classList.add("on");
+      cl.querySelectorAll("[id]").forEach(function (e) { e.removeAttribute("id"); });
+      html.push('<div class="ppage"><div class="pin">' +
+        '<div class="phd"><b>라이프 로드맵 상담</b><span>K-재무설계연구소 · 1단계</span><em>' + (k + 1) + ' / ' + steps.length + ' · ' + esc(st.getAttribute("data-t")) + '</em></div>' +
+        '<div class="ptl"><div class="ptl-h">' + esc(who) + '의 인생 한 줄</div><svg class="psvg" viewBox="0 0 1000 350">' + svgH + '</svg>' + leg + '</div>' +
+        cl.outerHTML +
+        '<div class="pft">' + (window.KFP_WHO ? esc(window.KFP_WHO) + ' 전용 · ' : '') + 'ⓒ 2026 ㈜ K-재무설계연구소 · 무단 복제·배포 금지</div></div></div>');
+    });
+    cur = keep; FORCEW = false; if (wasMini) tl.classList.add("mini"); road();
+    pp.innerHTML = html.join("");
+    // 한 장(A4 세로, 여백 10mm)에 들어가도록 줄이기
+    var LIM = 1030, PW = 718;
+    pp.querySelectorAll(".pin").forEach(function (p) {
+      var z = 1;
+      for (var i = 0; i < 5; i++) {
+        p.style.width = (PW / z) + "px";
+        var nz = Math.max(0.45, Math.min(1, LIM / p.scrollHeight));
+        if (Math.abs(nz - z) < 0.005) { z = nz; break; }
+        z = nz;
+      }
+      p.style.width = (PW / z) + "px"; p.style.zoom = z;
+    });
+    document.body.classList.add("pall");
+    setTimeout(function () { window.print(); }, 200);
+  }
+  window.addEventListener("afterprint", function () { document.body.classList.remove("pall"); });
+  $("printAll").addEventListener("click", function () { printSteps(["intro"].concat(steps.map(function (s, i) { return i; }).slice(3))); });
+  $("printOne").addEventListener("click", function () { printSteps([cur]); });
+  $("printIntro").addEventListener("click", function () { printSteps(["intro"]); });
+  $("printSum").addEventListener("click", function () { printSteps([steps.length - 1]); });
+
+  if (!S.goals) S.goals = autoGoals();
+  drawFam(); drawPreps(); drawGoals(); go(S.step || 0);
+})();
+</script>
+</body>
+</html>
