@@ -647,6 +647,15 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 .ctab em { font-style: normal; font-size: 11px; font-weight: 700; color: #D35400; margin-left: 4px; }
 .ctab[aria-selected="true"] { background: var(--navy); color: #fff; }
 .ctab[aria-selected="true"] em { color: var(--gold); }
+.cpick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.cpick a { display: block; padding: 18px 22px; border-radius: 16px; background: var(--card); border: 2px solid rgba(18,41,79,.16); color: var(--navy); text-decoration: none; transition: border-color .2s; word-break: keep-all; }
+.cpick a b { display: block; font-size: 19px; line-height: 1.35; }
+.cpick a span { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.cpick a:hover { border-color: var(--navy); }
+.cpick a.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cpick a.on span { color: var(--gold); }
+.cpick a:focus-visible { outline: 3px solid #C9A961; outline-offset: 2px; }
+@media (max-width: 600px) { .cpick { gap: 8px; } .cpick a { padding: 14px 12px; } .cpick a b { font-size: 16px; } .cpick a span { font-size: 12.5px; } }
 .ctab:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .wk-open { background: linear-gradient(165deg, #1A3A6B, var(--navy) 50%, var(--navy-2)); color: #fff; border-radius: 18px; padding: 30px 32px; }
 .wk-open span { font-size: 13px; font-weight: 600; color: var(--gold); }
@@ -967,7 +976,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
       </div>
     </div>
     <div class="shelf" id="shelfNews">
-      <a class="card news-card" href="#membership"><span class="nc-k">멤버십</span><h3>유료회원</h3><p>월 5만 원(부가세 포함)으로 강의영상·PPT·실습시트·상담사례를 모두 볼 수 있습니다.</p><span class="nc-more">등급별 혜택 보기 →</span></a>
+      <a class="card news-card" href="#membership"><span class="nc-k">멤버십</span><h3>유료회원 상시모집</h3><p>월 5만 원(부가세 포함)으로 강의영상·PPT·실습시트·상담사례를 등업 후 한 달간 모두 볼 수 있습니다.</p><span class="nc-more">등급별 혜택 보기 →</span></a>
       <a class="card news-card" href="#weekday"><span class="nc-k">교육과정</span><h3>주중강의 오픈</h3><p>토요일에 더해 평일 과정을 엽니다. 2월은 개인사업자 컨설팅, 법인 CEO 재무설계, 크레탑 제안서 과정입니다.</p><span class="nc-more">주중 과정 보기 →</span></a>
       <a class="card news-card" href="#consult"><span class="nc-k">동행상담</span><h3>대표와 함께 상담</h3><p>모든 회원이 신청할 수 있습니다. 김정훈 대표와 전화 통화 후 진행합니다.</p><span class="nc-more">진행 순서 보기 →</span></a>
     </div>
@@ -1098,6 +1107,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
       </div>
 
       <section id="wkApplySec" class="mt-xl" aria-labelledby="wkApplyH">
+        <nav class="cpick" aria-label="신청할 과정 고르기"><a href="#apply"><b>토요일 과정</b><span data-c="pickSat">오전 9시 ~ 15시</span></a><a href="#weekday-apply" class="on" aria-current="true"><b>주중 과정</b><span data-c="pickWk">오후 1시 ~ 5시</span></a></nav>
         <h3 class="sub-h" id="wkApplyH">주중 과정 신청</h3>
         <p class="muted-sm" style="margin:6px 0 18px">홈페이지 신청서 외에 문자·카카오톡으로도 신청하실 수 있습니다. 날짜별 선착순 <span id="wkSeatN">10</span>명이 차면 그 날짜는 자동으로 마감됩니다.</p>
         <div class="closed-box" id="wkClosed" hidden>
@@ -1176,14 +1186,14 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 <!-- 멤버십 -->
 <div class="view" data-view="membership" hidden>
   <section class="page-hero"><div class="wrap">
-    <p class="ph-eyebrow">멤버십 · 2027년 1월 시행</p><h2>등급별로 열리는 자료.</h2>
-    <p>오프라인 강의에 오기 어려운 전국의 FP도 강의영상과 자료로 함께 배울 수 있도록, 2027년 1월부터 회원 등급별 공개 범위를 나눕니다.</p>
+    <p class="ph-eyebrow">멤버십 · 유료회원 상시모집</p><h2>등급별로 열리는 자료.</h2>
+    <p>오프라인 강의에 오기 어려운 전국의 FP도 강의영상과 자료로 함께 배울 수 있도록, 회원 등급별로 공개 범위를 나눕니다. 유료회원은 언제든 신청하실 수 있습니다.</p>
     <div class="cta-row ms-top-cta"><button type="button" class="btn btn-primary ms-go">바로 신청하기 ↓</button></div>
   </div></section>
   <section class="page-body"><div class="wrap">
     <div class="ms-tiers">
       <div class="ms-tier"><span class="ms-k">일반회원</span><b>카페 가입</b><p>소속·이름·연락처를 남긴 카페 회원 · 공개 자료 열람</p></div>
-      <div class="ms-tier pay"><span class="ms-k">유료회원</span><b>월회비 납부</b><div class="ms-price">월 5만 원<small>부가세 포함</small></div><p>회비를 낸 달은 강의영상·자료 전체 공개</p><span class="ms-up">★ 1년 유지 시 정회원</span></div>
+      <div class="ms-tier pay"><span class="ms-k">유료회원</span><b>월회비 납부</b><div class="ms-price">월 5만 원<small>부가세 포함</small></div><p>유료회원 등업 후 한 달간 강의영상·자료 전체 공개</p><span class="ms-up">★ 1년 유지 시 정회원</span></div>
       <div class="ms-tier"><span class="ms-k">정회원</span><b>9주 과정 수강</b><p>연구소 9주 과정 수강 회원 · 강의영상·자료 전체 공개</p></div>
       <div class="ms-tier vip"><span class="ms-k">VIP회원</span><b>30주 과정 수강</b><p>연구소 30주 과정 수강 회원 · 전체 공개 + 수강료 할인</p></div>
     </div>
@@ -1202,12 +1212,12 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
         </tbody>
       </table>
     </div>
-    <p class="ms-foot">유료회원은 회비를 낸 달에 전체 자료가 열립니다. 1단계 컨설팅 툴 '라이프 로드맵'은 유료회원 이상에게 당분간 무료로 제공합니다(오픈 예정). 그 외 컨설팅 툴은 별도로 구독합니다.</p>
+    <p class="ms-foot">유료회원은 카페 등급이 유료회원으로 바뀐 날(등업일)부터 한 달간 전체 자료를 볼 수 있습니다. 예를 들어 1월 10일에 등업되면 2월 9일까지입니다. 1단계 컨설팅 툴 '라이프 로드맵'은 유료회원 이상에게 당분간 무료로 제공합니다(오픈 예정). 그 외 컨설팅 툴은 별도로 구독합니다.</p>
     <h3 class="sub-h mt-xl">유료회원 신청 방법</h3>
     <ol class="steps">
       <li><b>신청서 작성</b><span>아래 신청서를 작성해 보내 주세요.</span></li>
       <li><b>회비 입금</b><span>안내받은 법인통장 계좌로 <span data-c="msFeeFull">월 5만 원(부가세 포함)</span>을 입금합니다.</span></li>
-      <li><b>등급 변경</b><span>입금이 확인되면 카페 등급을 유료회원으로 바꿔 드립니다.</span></li>
+      <li><b>등급 변경</b><span>입금이 확인되면 카페 등급을 유료회원으로 바꿔 드립니다. 이날부터 한 달간 이용하실 수 있습니다.</span></li>
     </ol>
     <div class="cta-row mt-xl">
       <button type="button" class="btn btn-primary ms-go" id="msGoForm">유료회원 신청하기</button>
@@ -1246,11 +1256,6 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
               <label for="m-nick">네이버 카페 닉네임 <i>*</i></label>
               <input id="m-nick" name="nick" type="text" placeholder="카페에서 쓰는 닉네임" required>
               <p class="err">카페 닉네임을 입력해 주세요. 등급을 바꿀 때 필요합니다.</p>
-            </div>
-            <div class="field">
-              <label for="m-start">시작 희망 월 <i>*</i></label>
-              <select id="m-start" name="start" required></select>
-              <p class="err">시작 희망 월을 골라 주세요.</p>
             </div>
             <div class="field">
               <label for="m-depositor">입금자명</label>
@@ -1510,10 +1515,11 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 <!-- 강의신청 -->
 <div class="view" data-view="apply" hidden>
   <section class="page-hero"><div class="wrap">
-    <p class="ph-eyebrow">강의신청</p><h2>토요일 과정 신청.</h2>
-    <p>희망하는 차시를 선택하고 신청서를 보내 주세요. 수강 확정은 개별 문자로 안내드립니다. <a class="text-link" href="#weekday-apply">주중(월~수) 과정 신청은 여기로</a></p>
+    <p class="ph-eyebrow">강의신청</p><h2>신청할 과정을 고르세요.</h2>
+    <p>토요일 과정과 주중 과정 중에서 고른 뒤 신청서를 보내 주세요. 수강 확정은 개별 문자로 안내드립니다.</p>
   </div></section>
   <section class="page-body"><div class="wrap">
+    <nav class="cpick" aria-label="신청할 과정 고르기"><a href="#apply" class="on" aria-current="true"><b>토요일 과정</b><span data-c="pickSat">오전 9시 ~ 15시</span></a><a href="#weekday-apply"><b>주중 과정</b><span data-c="pickWk">오후 1시 ~ 5시</span></a></nav>
     <div class="closed-box" id="applyClosed" hidden>
       <div class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
       <h3 id="closedTitle">이번 달 강의는 신청이 마감되었습니다</h3>
@@ -1689,6 +1695,12 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     monthNum: M.num, seats: A.seats, satTime: A.time,
     feeLine: feeParts.join(" · "), fee1: feeParts[0] || "", feeRest: feeParts.slice(1).join(" · "),
     wkDayTime: W.dayTime, wkFee: W.fee, wkSeats: W.seats, wkDayTimeNote: W.dayTimeNote || "확정되면 안내드립니다", wkFeeNote: W.feeNote || "확정되면 안내드립니다",
+    pickSat: M.days.filter(stillOpen).map(function (d) { var m = d.date.match(/(\d+)월\s*(\d+)일/); return m ? m[1] + "/" + m[2] : d.date; }).join(" · "),
+    pickWk: (function () {
+      var g = {}, o = [];
+      (W.apply ? W.apply.days : []).forEach(function (d) { var p = d.key.split("/"); if (!g[p[0]]) { g[p[0]] = []; o.push(p[0]); } g[p[0]].push(p[1]); });
+      return o.map(function (m) { var a = g[m]; return m + "/" + a[0] + (a.length > 1 ? "~" + a[a.length - 1] : ""); }).join(" · ");
+    })(),
     csField: C.field, csFee: C.fee, csArea: C.area,
     msFeeFull: MS.fee + "(" + MS.feeNote + ")"
   };
@@ -1819,11 +1831,6 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
   if (!mf) return;
   var go = $("msGoForm");
   document.querySelectorAll(".ms-go").forEach(function (b) { b.addEventListener("click", function () { $("msFormSec").hidden = false; $("msFormSec").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { $("m-name").focus({ preventScroll: true }); }, 500); }); });
-  var k = new Date(Date.now() + 9 * 3600 * 1000), y = k.getUTCFullYear(), mo = k.getUTCMonth();
-  if (y < 2027) { y = 2027; mo = 0; }
-  var sel = $("m-start"), opts = ['<option value="">선택해 주세요</option>'];
-  for (var i = 0; i < 4; i++) { var d = new Date(Date.UTC(y, mo + i, 1)); var t = d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월"; opts.push('<option>' + t + '</option>'); }
-  sel.innerHTML = opts.join("");
   var ph = $("m-phone");
   ph.addEventListener("input", function () {
     var x = ph.value.replace(/\D/g, "").slice(0, 11);
@@ -1865,7 +1872,6 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     bad("m-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mf.email.value.trim()));
     bad("m-org", !mf.org.value.trim());
     bad("m-nick", !mf.nick.value.trim());
-    bad("m-start", !mf.start.value);
     var ag = $("m-agree");
     $("m-agree-err").classList.toggle("show", !ag.checked); if (!ag.checked) { ok = false; first = first || ag; }
     if (!ok) { first.focus(); return; }
@@ -1873,10 +1879,10 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     var msg = $("msMsg"); msg.hidden = true;
     window.sendForm("유료회원", {
       이름: mf.name.value.trim(), 연락처: mf.phone.value.trim(), 이메일: mf.email.value.trim(), 소속: mf.org.value.trim(),
-      카페닉네임: mf.nick.value.trim(), 시작희망월: mf.start.value, 입금자명: mf.depositor.value.trim() || mf.name.value.trim(), 남기실말씀: mf.memo.value.trim(),
+      카페닉네임: mf.nick.value.trim(), 시작희망월: kst.slice(0, 4) + "년 " + (+kst.slice(5, 7)) + "월", 입금자명: mf.depositor.value.trim() || mf.name.value.trim(), 남기실말씀: mf.memo.value.trim(),
       회비: MS.fee + "(" + MS.feeNote + ")"
     }, true).then(function (res) {
-      $("msDoneText").textContent = mf.name.value.trim() + "님, " + mf.start.value + "부터 유료회원 신청이 접수되었습니다.";
+      $("msDoneText").textContent = mf.name.value.trim() + "님, 유료회원 신청이 접수되었습니다. 이용 기간은 등업일부터 한 달입니다.";
       showBank(res && res.bank, !!(res && res.mailed), mf.depositor.value.trim() || mf.name.value.trim(), mf.email.value.trim());
       mf.hidden = true; $("msDone").hidden = false;
       $("msFormSec").scrollIntoView({ behavior: "smooth", block: "start" });
