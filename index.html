@@ -234,6 +234,8 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; backg
 .track:nth-child(2) .ic { background: var(--t2); } .track:nth-child(2) .ic svg { stroke: var(--t2i); }
 .track:nth-child(3) .ic { background: var(--t3); } .track:nth-child(3) .ic svg { stroke: var(--t3i); }
 .track:nth-child(4) .ic { background: var(--t4); } .track:nth-child(4) .ic svg { stroke: var(--t4i); }
+.track:nth-child(5) .ic { background: var(--t2); } .track:nth-child(5) .ic svg { stroke: var(--t2i); }
+.track:nth-child(6) .ic { background: var(--t3); } .track:nth-child(6) .ic svg { stroke: var(--t3i); }
 .track h4 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .track p { margin: 0; font-size: 15px; color: var(--ink-2); }
 .track-more { margin-top: auto; padding-top: 18px; font-size: 14px; color: var(--accent); }
@@ -362,6 +364,7 @@ label i, .consent i { color: var(--new); font-style: normal; }
 #wkApplySec { scroll-margin-top: 90px; }
 @media (max-width: 760px) { #wkApplySec { scroll-margin-top: 120px; } }
 .sess.full { opacity: .55; cursor: not-allowed; background: rgba(0,0,0,.03); }
+.sess .wk .pre { font-style: normal; }
 .sess.full .wk { color: #C0392B; font-weight: 700; }
 .sess.on .box { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sess input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -471,7 +474,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
   .vitem .play { width: 100%; }
   .vitem .meta { padding: 0 6px; }
   .vitem .badge { margin-left: 6px; }
-  .sess .wk { display: none; }
+  .sess .wk { font-size: 11px; white-space: nowrap; } .sess .wk .pre { display: none; }
   .track-detail { padding: 22px 18px; }
   .chips { width: 100%; }
 }
@@ -965,7 +968,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
     </div>
     <div class="shelf" id="shelfNews">
       <a class="card news-card" href="#membership"><span class="nc-k">멤버십</span><h3>유료회원</h3><p>월 5만 원(부가세 포함)으로 강의영상·PPT·실습시트·상담사례를 모두 볼 수 있습니다.</p><span class="nc-more">등급별 혜택 보기 →</span></a>
-      <a class="card news-card" href="#weekday"><span class="nc-k">교육과정</span><h3>주중강의 오픈</h3><p>토요일에 더해 평일 과정을 엽니다. 1월은 법인재무설계 기본·심화·실무 과정입니다.</p><span class="nc-more">주중 과정 보기 →</span></a>
+      <a class="card news-card" href="#weekday"><span class="nc-k">교육과정</span><h3>주중강의 오픈</h3><p>토요일에 더해 평일 과정을 엽니다. 2월은 개인사업자 컨설팅, 법인 CEO 재무설계, 크레탑 제안서 과정입니다.</p><span class="nc-more">주중 과정 보기 →</span></a>
       <a class="card news-card" href="#consult"><span class="nc-k">동행상담</span><h3>대표와 함께 상담</h3><p>모든 회원이 신청할 수 있습니다. 김정훈 대표와 전화 통화 후 진행합니다.</p><span class="nc-more">진행 순서 보기 →</span></a>
     </div>
   </section>
@@ -1507,8 +1510,8 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 <!-- 강의신청 -->
 <div class="view" data-view="apply" hidden>
   <section class="page-hero"><div class="wrap">
-    <p class="ph-eyebrow">강의신청</p><h2>희망 차시를 선택하세요.</h2>
-    <p>희망하는 차시를 선택하고 신청서를 보내 주세요. 수강 확정은 개별 문자로 안내드립니다.</p>
+    <p class="ph-eyebrow">강의신청</p><h2>토요일 과정 신청.</h2>
+    <p>희망하는 차시를 선택하고 신청서를 보내 주세요. 수강 확정은 개별 문자로 안내드립니다. <a class="text-link" href="#weekday-apply">주중(월~수) 과정 신청은 여기로</a></p>
   </div></section>
   <section class="page-body"><div class="wrap">
     <div class="closed-box" id="applyClosed" hidden>
@@ -1668,6 +1671,14 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 /* content.js 의 내용을 화면에 채워 넣습니다. (이 부분은 고칠 필요가 없습니다) */
 (function () {
   if (typeof SITE === "undefined") return;
+  var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  window.stillOpen = function (x) { return !x.until || kst <= x.until; };
+  SITE.notices = (SITE.notices || []).filter(stillOpen);
+  SITE.pastCourses = (SITE.pastCourses || []).filter(function (x) { return !x.from || kst >= x.from; });
+  if (SITE.weekday) {
+    SITE.weekday.courses = SITE.weekday.courses.filter(stillOpen);
+    if (SITE.weekday.apply) SITE.weekday.apply.days = SITE.weekday.apply.days.filter(stillOpen);
+  }
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function man(n) { return (n / 10000) + "만원"; }
   function $(id) { return document.getElementById(id); }
@@ -1738,7 +1749,7 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
         '<div class="track-body" id="' + id + '" hidden>' +
         '<div class="tb-head"><div><b>' + esc(c.tag) + ' 커리큘럼</b><span>' + esc((c.date ? c.date + ' · ' : '') + c.schedule) + '</span></div><button type="button" class="tb-close">닫기 ✕</button></div>' +
         '<div class="tmod wk-mod"><p><b>학습목표</b>' + esc(c.desc) + '</p>' + (ls ? '<ol class="wk-ls">' + ls + '</ol>' : '') + '</div>' +
-        '<div class="tb-foot"><a class="text-link" href="#apply">강의신청하기</a><button type="button" class="tb-close">닫기 ✕</button></div></div></div>';
+        '<div class="tb-foot"><a class="text-link" href="#weekday-apply">강의신청하기</a><button type="button" class="tb-close">닫기 ✕</button></div></div></div>';
     }).join("");
     (function () {
       var cards = wg.querySelectorAll(".track");
@@ -1978,11 +1989,13 @@ footer.site .ft-line { border-top: 1px solid var(--line); padding-top: 12px; dis
 <script>
 /* 매달 바뀌는 값은 content.js 에서 가져옵니다 */
 var APPLY_MONTH = SITE.month.num + "월 과정 · " + SITE.month.badge;
-var SESSIONS = SITE.month.days.map(function (d) { return { week: d.week, date: d.date + " " + d.dow + "요일", title: d.level + " · " + d.goal }; });
+/* until 이 지난 항목은 화면에서 빠집니다 (한국 시간) */
+var SESSIONS = SITE.month.days.filter(stillOpen).map(function (d) { var m = d.date.match(/(\d+)월\s*(\d+)일/); return { key: m ? m[1] + "/" + m[2] : d.date, week: d.week, date: d.date + " " + d.dow + "요일", title: d.level + " · " + d.goal }; });
 var FEES = Object.assign({ 0: 0 }, SITE.apply.fees);
 var APPLY_OPEN_DAY = SITE.apply.openDay;
 var APPLY_CLOSE_DAY = SITE.apply.closeDay;
 var APPLY_STATE = SITE.apply.state;
+var APPLY_CAP = +SITE.apply.seats || 12;
 (function () {
   var form = document.getElementById("applyForm");
   var box = document.getElementById("sessions");
@@ -1993,7 +2006,7 @@ var APPLY_STATE = SITE.apply.state;
     l.className = "sess";
     l.innerHTML = '<input type="checkbox" id="f-s' + (i + 1) + '" value="' + i + '"><span class="box">✓</span>' +
       '<span class="st"><b></b><span></span></span><span class="wk"></span>';
-    l.querySelector(".wk").textContent = s.week;
+    l.querySelector(".wk").innerHTML = '<i class="pre">' + s.week + '</i>';
     l.querySelector(".st b").textContent = s.title;
     l.querySelector(".st span").textContent = s.date + " · 오전 9시 ~ 15시";
     box.appendChild(l);
@@ -2003,7 +2016,8 @@ var APPLY_STATE = SITE.apply.state;
   function update() {
     var sel = [];
     checks.forEach(function (c) { c.parentNode.classList.toggle("on", c.checked); if (c.checked) sel.push(SESSIONS[+c.value]); });
-    all.checked = sel.length === checks.length;
+    var can = [].filter.call(checks, function (c) { return !c.disabled; }).length;
+    all.checked = can > 0 && sel.length === can;
     document.getElementById("sumCount").textContent = sel.length + "일";
     document.getElementById("sumFee").textContent = won(FEES[sel.length] || sel.length * 120000);
     var list = document.getElementById("sumList");
@@ -2014,7 +2028,30 @@ var APPLY_STATE = SITE.apply.state;
     return sel;
   }
   checks.forEach(function (c) { c.addEventListener("change", update); });
-  all.addEventListener("change", function () { checks.forEach(function (c) { c.checked = all.checked; }); update(); });
+  /* 차시별 정원 자동 마감 : 구글 시트 '신청_강의' 탭의 신청차시를 셉니다 */
+  var count = {};
+  function loadCounts() {
+    var u = (SITE.forms && SITE.forms.googleScriptUrl || "").trim();
+    if (!u || !SESSIONS.length) return Promise.resolve();
+    return fetch(u + "?count=" + encodeURIComponent("강의신청") + "&keys=" + encodeURIComponent(SESSIONS.map(function (s) { return s.key; }).join(",")))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.counts) return;
+        count = j.counts;
+        var full = 0;
+        checks.forEach(function (c) {
+          var s = SESSIONS[+c.value], n = +count[s.key] || 0, isFull = n >= APPLY_CAP;
+          c.disabled = isFull; if (isFull) { c.checked = false; full++; }
+          c.parentNode.classList.toggle("full", isFull);
+          c.parentNode.querySelector(".wk").innerHTML = isFull ? "마감" : '<i class="pre">' + s.week + "</i>";
+        });
+        update();
+        if (full === checks.length) window.closeApply();
+      })
+      .catch(function () { /* 인원 확인이 안 되면 신청은 그대로 받습니다 */ });
+  }
+  window.loadApplyCounts = loadCounts;
+  all.addEventListener("change", function () { checks.forEach(function (c) { c.checked = all.checked && !c.disabled; }); update(); });
 
   var phone = document.getElementById("f-phone");
   phone.addEventListener("input", function () {
@@ -2045,7 +2082,14 @@ var APPLY_STATE = SITE.apply.state;
     var fee = FEES[sel.length] || sel.length * 120000;
     var btn = form.querySelector(".submit");
     btn.disabled = true; btn.textContent = "보내는 중…";
-    sendForm("강의신청", {
+    /* 보내기 직전에 인원을 한 번 더 확인 */
+    loadCounts().then(function () {
+    if (sel.some(function (s) { return (+count[s.key] || 0) >= APPLY_CAP; })) {
+      alertBox(form, "방금 마감된 차시가 있습니다. 차시를 다시 선택해 주세요.");
+      btn.disabled = false; btn.textContent = "신청하기";
+      return;
+    }
+    return sendForm("강의신청", {
       과정: APPLY_MONTH, 이름: form.name.value.trim(), 소속: form.org.value.trim(), 이메일: form.email.value.trim(), 연락처: form.phone.value.trim(),
       신청차시: sel.map(function (s) { return s.week + " " + s.date; }).join(", "), 일수: sel.length, 수강료: fee
     }).then(function () {
@@ -2056,6 +2100,7 @@ var APPLY_STATE = SITE.apply.state;
     }).catch(function () {
       alertBox(form, "신청서를 보내지 못했습니다. 잠시 후 다시 시도하시거나 카카오톡 채널로 문의해 주세요.");
     }).then(function () { btn.disabled = false; btn.textContent = "신청하기"; });
+    });
   });
   update();
 })();
@@ -2070,13 +2115,21 @@ var APPLY_STATE = SITE.apply.state;
   function won(n) { return n.toLocaleString("ko-KR") + "원"; }
   var FEES = P.fees, CAP = +P.seatsPerDay || 10, DAYS = P.days;
   var count = {}; DAYS.forEach(function (d) { count[d.key] = 0; });
-  $("wkSeatN").textContent = CAP; $("wkSeatN2").textContent = CAP;
-  $("wkMonthLabel").textContent = P.month || "";
+  function cap(d) { return +d.seats || CAP; }
+  /* 달이 섞여 있으면 수강료는 달별로 따로 계산합니다 */
+  function monthsOf(sel) { var m = []; sel.forEach(function (d) { var x = d.key.split("/")[0]; if (m.indexOf(x) < 0) m.push(x); }); return m; }
+  function feeOf(sel) { return monthsOf(sel).reduce(function (t, m) { return t + (FEES[sel.filter(function (d) { return d.key.split("/")[0] === m; }).length] || 0); }, 0); }
+  function monthName(sel) { return monthsOf(sel).map(function (m) { return m + "월"; }).join("·") + " 주중 과정"; }
+  var seatTxt = monthsOf(DAYS).map(function (m) { var d = DAYS.filter(function (x) { return x.key.split("/")[0] === m; })[0]; return { m: m, n: cap(d) }; });
+  seatTxt = seatTxt.every(function (x) { return x.n === seatTxt[0].n; }) ? String(seatTxt.length ? seatTxt[0].n : CAP) : seatTxt.map(function (x) { return x.m + "월 " + x.n; }).join("명 · ");
+  $("wkSeatN").textContent = seatTxt; $("wkSeatN2").textContent = seatTxt;
+  $("wkMonthLabel").textContent = DAYS.length ? monthName(DAYS) : "";
   $("wkTime").textContent = P.time || "";
-  $("wkFeeLine").textContent = Object.keys(FEES).sort().map(function (k) { return k + "일 " + (FEES[k] / 10000) + "만원"; }).join(" · ");
+  $("wkFeeLine").textContent = Object.keys(FEES).sort().map(function (k) { return k + "일 " + (FEES[k] / 10000) + "만원"; }).join(" · ") + (monthsOf(DAYS).length > 1 ? " (달별로 계산)" : "");
   var cd = (P.closeDate || "").split("-").map(Number);
   var WD = ["일", "월", "화", "수", "목", "금", "토"];
   if (cd.length === 3) { var t = new Date(Date.UTC(cd[0], cd[1] - 1, cd[2])); $("wkPeriod").textContent = (cd[1]) + "월 " + cd[2] + "일(" + WD[t.getUTCDay()] + ")까지"; }
+  if (P.state === "open") $("wkPeriod").textContent = "날짜별 선착순 마감 시까지";
   var go = $("wkGoApply");
   if (go) go.addEventListener("click", function () { $("wkApplySec").scrollIntoView({ behavior: "smooth", block: "start" }); });
 
@@ -2087,7 +2140,7 @@ var APPLY_STATE = SITE.apply.state;
     l.innerHTML = '<input type="checkbox" value="' + i + '"><span class="box">✓</span><span class="st"><b></b><span></span></span><span class="wk"></span>';
     l.querySelector(".st b").textContent = d.course;
     l.querySelector(".st span").textContent = d.label + " · " + (P.time || "");
-    l.querySelector(".wk").textContent = d.label;
+    l.querySelector(".wk").innerHTML = '<i class="pre">' + d.label + '</i>';
     box.appendChild(l);
   });
   var checks = box.querySelectorAll("input");
@@ -2100,11 +2153,10 @@ var APPLY_STATE = SITE.apply.state;
   function applyCounts() {
     var full = 0;
     checks.forEach(function (c) {
-      var d = DAYS[+c.value], isFull = (count[d.key] || 0) >= CAP;
+      var d = DAYS[+c.value], isFull = (count[d.key] || 0) >= cap(d);
       c.disabled = isFull; if (isFull) { c.checked = false; full++; }
       c.parentNode.classList.toggle("full", isFull);
-      var left = Math.max(0, CAP - (count[d.key] || 0));
-      c.parentNode.querySelector(".wk").textContent = isFull ? "마감" : d.label + " · 잔여 " + left + "석";
+      c.parentNode.querySelector(".wk").innerHTML = isFull ? "마감" : '<i class="pre">' + d.label + "</i>";
     });
     if (full === checks.length) closeAll("주중 과정 신청이 마감되었습니다", "날짜별 선착순 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다.");
     update();
@@ -2113,7 +2165,7 @@ var APPLY_STATE = SITE.apply.state;
     var sel = [];
     checks.forEach(function (c) { c.parentNode.classList.toggle("on", c.checked); if (c.checked) sel.push(DAYS[+c.value]); });
     $("wkSumCount").textContent = sel.length + "일";
-    $("wkSumFee").textContent = won(FEES[sel.length] || 0);
+    $("wkSumFee").textContent = won(feeOf(sel));
     var list = $("wkSumList"); list.innerHTML = "";
     if (!sel.length) list.innerHTML = '<span class="muted-sm">선택한 날짜가 없습니다</span>';
     sel.forEach(function (d) { var x = document.createElement("div"); x.textContent = d.label + " " + d.course.split(" · ")[0]; list.appendChild(x); });
@@ -2127,7 +2179,7 @@ var APPLY_STATE = SITE.apply.state;
   var today = k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
   var last = cd.length === 3 ? cd[0] * 10000 + cd[1] * 100 + cd[2] : 99999999;
   if (P.state === "closed") { closeAll("주중 과정 신청이 마감되었습니다", "선착순 모집 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다."); return; }
-  if (P.state !== "open" && today > last) { closeAll("주중 과정 신청 기간이 끝났습니다", "관심 가져 주셔서 감사합니다."); return; }
+  if (!DAYS.length || (P.state !== "open" && today > last)) { closeAll("주중 과정 신청 기간이 끝났습니다", "관심 가져 주셔서 감사합니다."); return; }
 
   /* 2) 구글 시트에서 날짜별 신청 인원 확인 */
   var URL_ = (SITE.forms && SITE.forms.googleScriptUrl || "").trim();
@@ -2166,15 +2218,15 @@ var APPLY_STATE = SITE.apply.state;
     btn.disabled = true; btn.textContent = "보내는 중…";
     /* 보내기 직전에 인원을 한 번 더 확인 */
     loadCounts().then(function () {
-      var nowSel = sel.filter(function (d) { return (count[d.key] || 0) < CAP; });
+      var nowSel = sel.filter(function (d) { return (count[d.key] || 0) < cap(d); });
       if (nowSel.length !== sel.length) {
         alertBox(form, "방금 마감된 날짜가 있습니다. 날짜를 다시 선택해 주세요.");
         btn.disabled = false; btn.textContent = "주중 과정 신청하기";
         return;
       }
-      var fee = FEES[sel.length] || 0;
+      var fee = feeOf(sel);
       return sendForm("주중강의", {
-        과정: P.month, 이름: form.name.value.trim(), 소속: form.org.value.trim(), 이메일: form.email.value.trim(), 연락처: form.phone.value.trim(),
+        과정: monthName(sel), 이름: form.name.value.trim(), 소속: form.org.value.trim(), 이메일: form.email.value.trim(), 연락처: form.phone.value.trim(),
         신청차시: sel.map(function (d) { return d.label; }).join(", "), 일수: sel.length, 수강료: fee, 신청경로: "홈페이지"
       }).then(function () {
         $("wkDoneText").textContent = form.name.value.trim() + "님, " + sel.map(function (d) { return d.label; }).join(" · ") + " (" + sel.length + "일, " + won(fee) + ")을 신청하셨습니다.";
@@ -2195,19 +2247,21 @@ var APPLY_STATE = SITE.apply.state;
   var y = k.getUTCFullYear(), mo = k.getUTCMonth(), d = k.getUTCDate();
   function fmt(yy, mm, dd) { var t = new Date(Date.UTC(yy, mm, dd)); return (t.getUTCMonth() + 1) + "월\u00a0" + t.getUTCDate() + "일\u2060(" + W[t.getUTCDay()] + ")"; }
   var inWindow = d >= APPLY_OPEN_DAY && d <= APPLY_CLOSE_DAY;
-  var open = APPLY_STATE === "open" || (APPLY_STATE === "auto" && inWindow);
-  var nm = d < APPLY_OPEN_DAY && APPLY_STATE !== "closed" ? mo : mo + 1;
-  document.getElementById("applyPeriod").textContent = fmt(y, mo, APPLY_OPEN_DAY) + " ~ " + fmt(y, mo, APPLY_CLOSE_DAY);
+  var untilFull = APPLY_STATE !== "auto";   /* open·closed : 날짜가 아니라 인원으로 마감 */
+  var open = SESSIONS.length > 0 && (APPLY_STATE === "open" || (APPLY_STATE === "auto" && inWindow));
+  var nm = d < APPLY_OPEN_DAY ? mo : mo + 1;
+  document.getElementById("applyPeriod").textContent = untilFull ? "선착순 마감 시까지" : fmt(y, mo, APPLY_OPEN_DAY) + " ~ " + fmt(y, mo, APPLY_CLOSE_DAY);
   document.getElementById("nextOpen").textContent = fmt(y, nm, APPLY_OPEN_DAY) + " ~ " + fmt(y, nm, APPLY_CLOSE_DAY);
-  document.getElementById("closedMsg").textContent = (APPLY_STATE === "closed" && inWindow)
-    ? "선착순 모집 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다."
+  if (untilFull) document.querySelector("#applyClosed .cb-next").style.display = "none";
+  document.getElementById("closedMsg").textContent = untilFull
+    ? (SESSIONS.length ? "선착순 모집 인원이 모두 찼습니다. 관심 가져 주셔서 감사합니다." : "관심 가져 주셔서 감사합니다.")
     : (d < APPLY_OPEN_DAY ? "다음 강의 신청은 아래 기간에 시작됩니다." : "이번 달 신청 기간이 끝났습니다. 관심 가져 주셔서 감사합니다.");
-  if (!open) {
+  window.closeApply = function () {
     document.querySelector('[data-view="apply"] .apply-grid').hidden = true;
     document.getElementById("applyClosed").hidden = false;
     var h2 = document.querySelector('[data-view="apply"] .page-hero h2');
     var ph = document.querySelector('[data-view="apply"] .page-hero .wrap > p:not(.ph-eyebrow)');
-    var before = d < APPLY_OPEN_DAY && APPLY_STATE !== "closed";
+    var before = d < APPLY_OPEN_DAY && !untilFull;
     if (before) {
       /* 신청 시작 전 : "강의신청은 12월 15일부터입니다" */
       var start = fmt(y, mo, APPLY_OPEN_DAY), mn = (window.SITE && SITE.month && SITE.month.num) || "";
@@ -2219,9 +2273,10 @@ var APPLY_STATE = SITE.apply.state;
       var ic = document.querySelector("#applyClosed .cb-ic svg"); if (ic) ic.innerHTML = '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
     } else {
       if (h2) h2.textContent = "이번 달 신청은 마감되었습니다.";
-      if (ph) ph.textContent = "다음 신청 기간을 확인해 주세요. 매월 정해진 기간에 신청을 받습니다.";
+      if (ph) ph.textContent = untilFull ? "다음 달 강의 일정이 나오면 다시 신청을 받습니다." : "다음 신청 기간을 확인해 주세요. 매월 정해진 기간에 신청을 받습니다.";
     }
-  }
+  };
+  if (open) window.loadApplyCounts(); else window.closeApply();
 })();
 </script>
 <script>
